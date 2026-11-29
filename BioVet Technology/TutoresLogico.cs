@@ -55,41 +55,34 @@ namespace BioVet_Technology
             LlenarDiccionario(); // Actualiza el diccionario después de guardar un nuevo registro
 
         }
-    
 
         public static bool Modificar(int idTutor, string nombre, string telefono, string mail, string activo)
         {
+            // Verifica el id del tutor y que el nombre no este vacio
             if (idTutor <= 0 || string.IsNullOrWhiteSpace(nombre))
                 return false;
 
-            bool respuesta = true;
+            // Consulta SQL y parametros que evitan inyecciones SQL
+            string consulta = @"UPDATE Tutor SET nombre = @nombre, telefono = @telefono, mail = @mail, activo = @activo
+            WHERE id_tutor = @id_tutor";
 
-            using (SqliteConnection conexion = new SqliteConnection(Cadena))
+            // Crea una lista de parametros que seenvian junto con la consulta SQL
+            List<SqliteParameter> parametros = new List<SqliteParameter>
             {
-                conexion.Open();
-                string query = @"UPDATE Tutor SET nombre = @nombre, telefono = @telefono, mail = @mail, activo = @activo
-                WHERE id_tutor = @id_tutor";
+                new SqliteParameter("@id_tutor", idTutor),
+                new SqliteParameter("@nombre", nombre.Trim().ToUpper()),
+                new SqliteParameter("@telefono", telefono.Trim()),
+                new SqliteParameter("@mail", mail.Trim()),
+                new SqliteParameter("@activo", activo)
+            };
 
-                SqliteCommand cmd = new SqliteCommand(query, conexion);
-                cmd.Parameters.Add(new SqliteParameter("@id_tutor", idTutor));
-                cmd.Parameters.Add(new SqliteParameter("@nombre", nombre.Trim().ToUpper()));
-                cmd.Parameters.Add(new SqliteParameter("@telefono", telefono.Trim()));
-                cmd.Parameters.Add(new SqliteParameter("@mail", mail.Trim()));
-                cmd.Parameters.Add(new SqliteParameter("@activo", activo));
-                cmd.CommandType = System.Data.CommandType.Text;
+            // Ejecuta la consulta SQL
+            GestorConexion.AlterarBD(consulta, parametros);
 
-                if (cmd.ExecuteNonQuery() < 1)
-                {
-                    respuesta = false;
-                }
-            }
+            // Actualiza el diccionario
+            LlenarDiccionario();
 
-            if (respuesta)
-            {
-                LlenarDiccionario();
-            }
-
-            return respuesta;
+            return true;
         }
     }
 }
