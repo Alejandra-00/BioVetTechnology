@@ -172,7 +172,6 @@
             // label_Mail
             // 
             label_Mail.AutoSize = true;
-            label_Mail.Enabled = false;
             label_Mail.Font = new Font("Arial", 9F);
             label_Mail.Location = new Point(231, 466);
             label_Mail.Margin = new Padding(2, 0, 2, 0);
@@ -196,7 +195,6 @@
             // label_Telefono
             // 
             label_Telefono.AutoSize = true;
-            label_Telefono.Enabled = false;
             label_Telefono.Font = new Font("Arial", 9F);
             label_Telefono.Location = new Point(231, 404);
             label_Telefono.Margin = new Padding(2, 0, 2, 0);
@@ -235,7 +233,6 @@
             // label_NombreTutor
             // 
             label_NombreTutor.AutoSize = true;
-            label_NombreTutor.Enabled = false;
             label_NombreTutor.Font = new Font("Arial", 9F);
             label_NombreTutor.Location = new Point(231, 338);
             label_NombreTutor.Margin = new Padding(2, 0, 2, 0);
