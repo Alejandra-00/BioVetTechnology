@@ -78,6 +78,7 @@ namespace BioVet_Technology
             groupBoxAcciones.Enabled = true;
             groupBoxAcciones.Visible = true;
         }
+
         private void buttonAgregar_Click(object sender, EventArgs e)
         {
             textBox_IdTutor.Enabled = false;
@@ -87,7 +88,7 @@ namespace BioVet_Technology
             textBox_Mail.Enabled = true;
             checkBox_TutorActivo.Enabled = true;
 
-            //campos visibles
+            // campos visibles
             groupBoxAcciones.Visible = false;
             label_IdTutor.Visible = true;
             textBox_IdTutor.Visible = true;
@@ -118,25 +119,22 @@ namespace BioVet_Technology
             {
                 if (!camposVacios()) return; // Si hay campos vacíos, se detiene la ejecución del método y no se guarda el registro
 
-                Tutores objeto = new Tutores(); // Crea una nueva instancia de la clase Tutores para almacenar los datos ingresados por el usuario
-                objeto.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
+                Tutores objeto = new Tutores();
+                objeto.Nombre = textBox_NombreTutor.Text;
                 objeto.Telefono = textBox_Telefono.Text;
                 objeto.Mail = textBox_Mail.Text;
                 objeto.Activo = checkBox_TutorActivo.Checked;
 
-                if (TutoresLogico.Instancia.Guardar(objeto)) // Llama al método Guardar de la clase TutoresLogico para intentar guardar el objeto
-                {
-                    EstadoInicial();
-                }
+                TutoresLogico.Guardar(objeto); // Llama al método Guardar de la clase TutoresLogico para insertar el nuevo registro en la base de datos
+                EstadoInicial();
             }
-
         }
 
         private bool camposVacios()
-        { 
-            if (string.IsNullOrWhiteSpace(textBox_NombreTutor.Text) ||  // Verifica si los campos de texto están vacíos o contienen solo espacios en blanco
-               string.IsNullOrWhiteSpace(textBox_Telefono.Text) ||
-               string.IsNullOrWhiteSpace(textBox_Mail.Text))
+        {
+            if (string.IsNullOrWhiteSpace(textBox_NombreTutor.Text) || // Verifica si los campos de texto están vacíos o contienen solo espacios en blanco
+                string.IsNullOrWhiteSpace(textBox_Telefono.Text) ||
+                string.IsNullOrWhiteSpace(textBox_Mail.Text))
             {
                 MessageBox.Show("Rellená todos los campos, son obligatorios.",
                                 "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
