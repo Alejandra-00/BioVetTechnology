@@ -192,7 +192,7 @@ namespace BioVet_Technology
                 listBox_SelectTutores.SelectedIndex = Tutores.Buscar(texto);
             }
         }
-
+        
         private void textBox_BuscarTutor_KeyDown(object sender, KeyEventArgs e)
         {
             // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
@@ -301,10 +301,8 @@ namespace BioVet_Technology
                     objeto.Mail = textBox_MailTutor.Text;
                     objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0"; // Adaptado al formato "1" / "0"
 
-                    if (Tutores.Guardar(objeto)) // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
-                    {
-                        EstadoInicial();
-                    }
+                    Tutores.Guardar(objeto); // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
+                    EstadoInicial();
                 }
             }
             else if (groupBoxAcepCan.Text == "MODIFICAR")
@@ -344,15 +342,50 @@ namespace BioVet_Technology
                 return false;
             }
 
-            if (textBox_TelefonoTutor.Text.Length < 11) // Verifica que el teléfono tenga los 10 dígitos más el espacio (ej: 2262 667587)
+            if (textBox_TelefonoTutor.Text.Length != 10) // Verifica que el teléfono tenga los 10 dígitos más el espacio
             {
-                MessageBox.Show("El teléfono debe tener 10 dígitos (ej: 2262 667587).",
+                MessageBox.Show("El teléfono debe tener 10 dígitos (ej: 2262667587).",
                                 "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 textBox_TelefonoTutor.Focus();
                 return false;
             }
 
             return true;
+        }
+
+        private void textBox_NombreTutor_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true; // Evita el sonido de "ding" al presionar Enter
+                textBox_MailTutor.Focus(); // Mueve el foco al siguiente campo
+            }
+        }
+
+        private void textBox_TelefonoTutor_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                groupBoxAcepCan.Focus();
+            }
+        }
+
+        private void textBox_MailTutor_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                textBox_TelefonoTutor.Focus();
+            }
+        }
+
+        private void textBox_TelefonoTutor_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) 
+            {
+                e.Handled = true; // Evita que se ingrese un carácter no numérico
+            }
         }
     }
 }

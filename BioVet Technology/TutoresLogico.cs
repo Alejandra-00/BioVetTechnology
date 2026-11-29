@@ -39,34 +39,23 @@ namespace BioVet_Technology
             return GestorConexion.ConsultarBD(consulta, null);
         }
 
-        public static bool Guardar(Tutores obj)
+        public static void Guardar(Tutores obj)
         {
-            bool respuesta = true;
+            string consulta = "INSERT INTO Tutor (nombre, telefono, mail, activo) VALUES (@nombre, @telefono, @mail, @activo)";
 
-            using (SqliteConnection conexion = new SqliteConnection(Cadena)) // Utiliza la cadena de conexión desde el archivo de configuración
-            {
-                conexion.Open();
-                string query = "INSERT INTO Tutor (nombre, telefono, mail, activo) VALUES (@nombre, @telefono, @mail, @activo)";
-                SqliteCommand cmd = new SqliteCommand(query, conexion); // Crea un comando SQL para insertar un nuevo registro en la tabla Tutor
-                cmd.Parameters.Add(new SqliteParameter("@nombre", obj.Nombre.ToUpper())); 
-                cmd.Parameters.Add(new SqliteParameter("@telefono", obj.Telefono)); 
-                cmd.Parameters.Add(new SqliteParameter("@mail", obj.Mail));
-                cmd.Parameters.Add(new SqliteParameter("@activo", obj.Activo));
-                cmd.CommandType = System.Data.CommandType.Text;
+            List<SqliteParameter> parametros = new List<SqliteParameter>
+           {
+                new SqliteParameter("@nombre", obj.Nombre.ToUpper()),
+                new SqliteParameter("@telefono", obj.Telefono),
+                new SqliteParameter("@mail", obj.Mail),
+                new SqliteParameter("@activo", obj.Activo)
+           };
 
-                if (cmd.ExecuteNonQuery() < 1)
-                {
-                    respuesta = false;
-                }
-            }
+            GestorConexion.AlterarBD(consulta, parametros);
+            LlenarDiccionario(); // Actualiza el diccionario después de guardar un nuevo registro
 
-            if (respuesta) // Si se guardó correctamente, actualiza el diccionario
-            {
-                LlenarDiccionario();  // Actualiza el diccionario después de guardar un nuevo registro
-            }
-
-            return respuesta;
         }
+    
 
         public static bool Modificar(int idTutor, string nombre, string telefono, string mail, string activo)
         {
