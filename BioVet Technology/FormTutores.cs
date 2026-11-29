@@ -16,6 +16,7 @@ namespace BioVet_Technology
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
         }
+
         private void buttonCerrarTutores_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -31,62 +32,108 @@ namespace BioVet_Technology
         {
             textBox_IdTutor.Text = tutor.Id.ToString();
             textBox_NombreTutor.Text = tutor.Nombre;
-            textBox_Telefono.Text = tutor.Telefono;
-            textBox_Mail.Text = tutor.Mail;
+            textBox_TelefonoTutor.Text = tutor.Telefono;
+            textBox_MailTutor.Text = tutor.Mail;
             checkBox_TutorActivo.Checked = tutor.Activo == "1";
         }
 
-        private void mostrar(Control control, bool mostrar)
+        private void mostrarCampos()
         {
-            control.Visible = mostrar;
+            label_IdTutor.Visible = true;
+            label_IdTutor.BringToFront();
+
+            textBox_IdTutor.Visible = true;
+            textBox_IdTutor.BringToFront();
+
+            label_NombreTutor.Visible = true;
+            label_NombreTutor.BringToFront();
+
+            textBox_NombreTutor.Visible = true;
+            textBox_NombreTutor.BringToFront();
+
+            label_MailTutor.Visible = true;
+            label_MailTutor.BringToFront();
+
+            textBox_MailTutor.Visible = true;
+            textBox_MailTutor.BringToFront();
+
+            label_TelefonoTutor.Visible = true;
+            label_TelefonoTutor.BringToFront();
+
+            textBox_TelefonoTutor.Visible = true;
+            textBox_TelefonoTutor.BringToFront();
+
+            checkBox_TutorActivo.Visible = true;
+            checkBox_TutorActivo.BringToFront();
         }
 
-        private void activar(Control control, bool activar)
+        private void ocultarCampos()
         {
-            control.Enabled = activar;
+            label_IdTutor.Visible = false;
+            textBox_IdTutor.Visible = false;
+
+            label_NombreTutor.Visible = false;
+            textBox_NombreTutor.Visible = false;
+
+            label_MailTutor.Visible = false;
+            textBox_MailTutor.Visible = false;
+
+            label_TelefonoTutor.Visible = false;
+            textBox_TelefonoTutor.Visible = false;
+
+            checkBox_TutorActivo.Visible = false;
         }
 
-        private void limpiarTextBox(Control contenedor) 
+        private void activarCampos()
         {
-            foreach(Control c in contenedor.Controls)
-            {
-                if (c is TextBox tbox)
-                {
-                    tbox.Clear();
-                }
-            }
+            textBox_MailTutor.Enabled = true;
+            textBox_NombreTutor.Enabled = true;
+            textBox_TelefonoTutor.Enabled = true;
+            checkBox_TutorActivo.Enabled = true;
+        }
+
+        private void desactivarCampos()
+        {
+            textBox_IdTutor.Enabled = false;
+            textBox_MailTutor.Enabled = false;
+            textBox_NombreTutor.Enabled = false;
+            textBox_TelefonoTutor.Enabled = false;
+            checkBox_TutorActivo.Enabled = false;
+        }
+
+        private void limpiarCampos()
+        {
+            textBox_IdTutor.Clear();
+            textBox_MailTutor.Clear();
+            textBox_NombreTutor.Clear();
+            textBox_TelefonoTutor.Clear();
+            checkBox_TutorActivo.Checked = false;
         }
 
         private void EstadoInicial()
         {
-            // Ocultar, desactivar y limpiar detalles y los botones de Aceptar/Cancelar.
-            mostrar(panelDetallesTutor, false);
-            mostrar(groupBoxAcepCan, false);
+            // Ocultar, desactivar y limpiar campos.
+            ocultarCampos();
+            desactivarCampos();
 
-            activar(panelDetallesTutor, false);
-            activar(groupBoxAcepCan, false);
-           
-            limpiarTextBox(panelDetallesTutor);
-            limpiarTextBox(groupBoxAcepCan);
+            limpiarCampos();
+
+            //Ocultar, desactivar y limpiar botón de aceptar/cancelar.
+            groupBoxAcepCan.Visible = false;
+            groupBoxAcepCan.Enabled = false;
+            groupBoxAcepCan.Text = "";
 
             // Limpiar, mostrar y activar barra de búsqueda.
-            limpiarTextBox(panelBuscar);
+            panelBuscar.Visible = true;
+            panelBuscar.Enabled = true;
 
-            mostrar(panelBuscar, true);
-            mostrar(listBox_SelectTutores, false); //Ocultar listBox.
-
-            activar(panelBuscar, true);
-            activar(listBox_SelectTutores, true);
+            textBox_BuscarTutor.Clear();
+            textBox_BuscarTutor.Focus();
+            listBox_SelectTutores.Visible = false;
 
             // Mostrar y activar acciones principales.
-            mostrar(groupBoxAcciones, true);
-
-            activar(groupBoxAcciones, true);
-
-            //Ocultar y desactivar botón Modificar.
-            activar(buttonModificar, false);
-
-            mostrar(buttonModificar, false);
+            groupBoxAcciones.Visible = true;
+            groupBoxAcciones.Enabled = true;
         }
 
         private void FormTutores_FormClosing(object sender, FormClosingEventArgs e)
@@ -114,17 +161,9 @@ namespace BioVet_Technology
         {
             listBox_SelectTutores.Items.Clear();
 
-            List<Tutores> resultados = Tutores.Buscar(textBox_BuscarTutor.Text);
-
-            foreach (Tutores tutor in resultados)
+            foreach (Tutores tutor in Tutores.Diccionario.Values)
             {
                 listBox_SelectTutores.Items.Add(tutor);
-            }
-
-            // Si hay texto escrito y encontró coincidencias, marca automáticamente el primero (el más cercano)
-            if (!string.IsNullOrWhiteSpace(textBox_BuscarTutor.Text) && listBox_SelectTutores.Items.Count > 0)
-            {
-                listBox_SelectTutores.SelectedIndex = 0;
             }
 
             textBox_BuscarTutor.Focus();
@@ -133,112 +172,95 @@ namespace BioVet_Technology
         //Buscar Tutores
         private void textBox_BuscarTutor_TextChanged(object sender, EventArgs e)
         {
-            listBox_SelectTutores.Items.Clear();
+            string texto = textBox_BuscarTutor.Text.Trim();
 
-            // Si el TextBox está vacío, ocultamos la lista y salimos.
-            if (string.IsNullOrWhiteSpace(textBox_BuscarTutor.Text))
+            if (string.IsNullOrWhiteSpace(texto))
             {
-                mostrar(listBox_SelectTutores, false);
-            }
+                listBox_SelectTutores.Visible = false;
+                listBox_SelectTutores.ClearSelected();
 
-            List<Tutores> resultados = Tutores.Buscar(textBox_BuscarTutor.Text);
-
-            // Si hay coincidencias, llenamos el listbox, y se marca el primero, o sea, el que mejor coincide.
-            if (resultados.Count > 0)
-            {
-                listBox_SelectTutores.Items.AddRange(resultados.ToArray());
-                mostrar(listBox_SelectTutores, true);
-
-                listBox_SelectTutores.BringToFront();
-                listBox_SelectTutores.SelectedIndex = 0;
+                if (!string.IsNullOrWhiteSpace(textBox_IdTutor.Text))
+                {
+                    mostrarCampos(); // Vuelve a traer los campos adelante del panel
+                }
             }
             else
             {
-                mostrar(listBox_SelectTutores, false); // Si no escribió nada o borró, se oculta.
+                panelBuscar.BringToFront();
+                listBox_SelectTutores.Visible = true;
+                listBox_SelectTutores.BringToFront();
+                listBox_SelectTutores.SelectedIndex = Tutores.Buscar(texto);
             }
         }
 
         private void textBox_BuscarTutor_KeyDown(object sender, KeyEventArgs e)
         {
-            //Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
+            // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
             if (e.KeyCode == Keys.Enter && listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
             {
                 e.SuppressKeyPress = true;
-                if (textBox_BuscarTutor.Text.Trim() == tutorSeleccionado.Mail)
-                {
-                    mostrar(listBox_SelectTutores, false);
-                    mostrar(panelDetallesTutor, true);
 
-                    cargarDatosTutor(tutorSeleccionado);
-                    mostrar(buttonModificar, true);
-                    activar(buttonModificar, true);
-                }
-                else
-                {
-                    textBox_BuscarTutor.Text = tutorSeleccionado.Mail; //En el textbox se guarda el correo del tutor seleccionado.
-                    textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0); //El cursor se posiciona al final de la cadena.
-                }
+                // Completa el correo en la barra de búsqueda
+                textBox_BuscarTutor.Text = tutorSeleccionado.Mail;
+                textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0);
+
+                // Oculta la lista y muestra los datos del tutor directamente
+                listBox_SelectTutores.Visible = false;
+                mostrarCampos();
+                desactivarCampos();
+                cargarDatosTutor(tutorSeleccionado);
             }
-            //Pregunta si la tecla fue una de las flechas para subir o bajar y si hay items en el listbox.
+            // Pregunta si la tecla fue una de las flechas para subir o bajar y si hay items en el listbox.
             else if ((e.KeyCode == Keys.Down || e.KeyCode == Keys.Up) && listBox_SelectTutores.Items.Count > 0)
             {
                 e.SuppressKeyPress = true;
 
-                //Calcula el indice, si sube, resta 1, si baja, suma 1.
+                // Calcula el indice, si sube, resta 1, si baja, suma 1.
                 int nuevoIndice = listBox_SelectTutores.SelectedIndex + (e.KeyCode == Keys.Down ? 1 : -1);
 
-                //Pregunta si el nuevo indice es mayor o igual a 0 y si es menor a la cantidad de items.
+                // Pregunta si el nuevo indice es mayor o igual a 0 y si es menor a la cantidad de items.
                 if (nuevoIndice >= 0 && nuevoIndice < listBox_SelectTutores.Items.Count)
+                {
                     listBox_SelectTutores.SelectedIndex = nuevoIndice;
+                }
             }
         }
 
-        //Agregar Tutor
+        // Agregar Tutor
         private void buttonAgregar_Click(object sender, EventArgs e)
         {
             groupBoxAcepCan.Text = "AGREGAR";
 
             //Mostrar y activar textbox´s y label´s, menos el id, ya que este se autoincrementa.
-            mostrar(panelDetallesTutor, true);
-            activar(panelDetallesTutor, true);
+            mostrarCampos();
+            activarCampos();
 
-            mostrar(textBox_IdTutor, false); //Ocultar para evitar su manipulación. 
-            mostrar(label_IdTutor, false);
-            activar(textBox_IdTutor, false); //Desactivar id para evitar su manupulación.
+            textBox_IdTutor.Visible = false;
+            textBox_IdTutor.Enabled = false;
+            label_IdTutor.Visible = false;
 
-            /*activar(textBox_NombreTutor, true);
-            activar(textBox_Telefono, true);
-            activar(textBox_Mail, true); */
+            checkBox_TutorActivo.Checked = true; // Predeterminado para cada tutor nuevo.
 
-            // Ocultar acciones principales.
-            mostrar(groupBoxAcciones, false);
+            // Ocultar y desactivar acciones principales.
+            groupBoxAcciones.Visible = false;
+            groupBoxAcciones.Enabled = false;
 
             //Ocultar y desactivar barra de búsqueda.
-            mostrar(panelBuscar, false);
-            activar(panelBuscar, false);
-
-            /*mostrar(textBox_BuscarTutor, false);
-            textBox_BuscarTutor.Clear();
-            mostrar(listBox_SelectTutores, false);
-            listBox_SelectTutores.Items.Clear(); */
+            panelBuscar.Visible = false;
+            panelBuscar.Enabled = false;
 
             // Mostrar y activar botones aceptar/cancelar.
-            mostrar(groupBoxAcepCan, true);
-            activar(groupBoxAcepCan, true);
+            groupBoxAcepCan.Visible = true;
+            groupBoxAcepCan.Enabled = true;
 
             // Limpiar campos.
-
-            /*textBox_IdTutor.Clear();
-            textBox_NombreTutor.Clear();
-            textBox_Telefono.Clear();
-            textBox_Mail.Clear();
-            checkBox_TutorActivo.Checked = true; */
-            limpiarTextBox(panelDetallesTutor);
+            limpiarCampos();
 
             //Fijar foco en el primer campo visible.
             textBox_NombreTutor.Focus();
         }
-        //Modificar Tutor
+
+        // Modificar Tutor
         private void buttonModificar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox_IdTutor.Text))
@@ -247,86 +269,74 @@ namespace BioVet_Technology
             groupBoxAcepCan.Text = "MODIFICAR";
 
             // Desactivar y ocultar acciones principales.
-            mostrar(groupBoxAcciones, false);
-            activar(groupBoxAcciones, false);
+            groupBoxAcciones.Visible = false;
+            groupBoxAcciones.Enabled = false;
 
             // Ocultar y desactivar barra de búsqueda.
-            mostrar(panelBuscar, false);
-            activar(panelBuscar, false);
+            panelBuscar.Visible = false;
+            panelBuscar.Enabled = false;
 
             // Activar campos de detalles, excepto el id.
-            activar(panelDetallesTutor, true);
-            activar(textBox_IdTutor, false); // Desactivar para evitar cambios.
+            activarCampos();
+            textBox_IdTutor.Enabled = false; // Desactivar para evitar cambios.
 
             // Mostrar y activar botones de aceptar/cancelar.
-            mostrar(groupBoxAcepCan, true);
-            activar(groupBoxAcepCan, true);
-
-            /*groupBoxAcciones.Visible = false;
-            textBox_BuscarTutor.Visible = false;
-            listBox_SelectTutores.Visible = false;
-
-            panelDetallesTutor.Visible = true;
-            panelDetallesTutor.Enabled = true;
-
-            textBox_IdTutor.Enabled = false;
-            textBox_NombreTutor.Enabled = true;
-            textBox_Telefono.Enabled = true;
-            textBox_Mail.Enabled = true;
-            checkBox_TutorActivo.Enabled = true;
-
             groupBoxAcepCan.Visible = true;
-            groupBoxAcepCan.Enabled = true; */
+            groupBoxAcepCan.Enabled = true;
 
             // Fijar foco en el primer campo visible.
             textBox_NombreTutor.Focus();
         }
 
+        // Botón aceptar
         private void buttonAceptar_Click(object sender, EventArgs e)
         {
             if (groupBoxAcepCan.Text == "AGREGAR")
             {
-                if (!camposVacios()) return; // Si hay campos vacíos, se detiene la ejecución del método y no se guarda el registro
-
-                Tutores objeto = new Tutores(); // Crea una nueva instancia de la clase Tutores para almacenar los datos ingresados por el usuario
-                objeto.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
-                objeto.Telefono = textBox_Telefono.Text;
-                objeto.Mail = textBox_Mail.Text;
-                objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0"; // Adaptado al formato "1" / "0"
-
-                if (Tutores.Guardar(objeto)) // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
+                if (camposVacios())
                 {
-                    EstadoInicial();
+                    Tutores objeto = new Tutores(); // Crea una nueva instancia de la clase Tutores para almacenar los datos ingresados por el usuario
+                    objeto.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
+                    objeto.Telefono = textBox_TelefonoTutor.Text;
+                    objeto.Mail = textBox_MailTutor.Text;
+                    objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0"; // Adaptado al formato "1" / "0"
+
+                    if (Tutores.Guardar(objeto)) // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
+                    {
+                        EstadoInicial();
+                    }
                 }
             }
-
             else if (groupBoxAcepCan.Text == "MODIFICAR")
             {
-                if (!camposVacios()) return;
-
-                int idTutor = int.Parse(textBox_IdTutor.Text);
-                string nombre = textBox_NombreTutor.Text;
-                string telefono = textBox_Telefono.Text;
-                string mail = textBox_Mail.Text;
-                string activo = checkBox_TutorActivo.Checked ? "1" : "0";
-
-                if (Tutores.Modificar(idTutor, nombre, telefono, mail, activo))
+                if (camposVacios())
                 {
-                    EstadoInicial();
+                    int idTutor = int.Parse(textBox_IdTutor.Text);
+                    string nombre = textBox_NombreTutor.Text;
+                    string telefono = textBox_TelefonoTutor.Text;
+                    string mail = textBox_MailTutor.Text;
+                    string activo = checkBox_TutorActivo.Checked ? "1" : "0";
+
+                    if (Tutores.Modificar(idTutor, nombre, telefono, mail, activo))
+                    {
+                        EstadoInicial();
+                    }
                 }
             }
         }
 
+        // Botón cancelar
         private void buttonCancelar_Click(object sender, EventArgs e)
         {
             EstadoInicial();
         }
 
+        // Función para campos vacíos
         private bool camposVacios()
         {
             if (string.IsNullOrWhiteSpace(textBox_NombreTutor.Text) ||  // Verifica si los campos de texto están vacíos o contienen solo espacios en blanco
-               string.IsNullOrWhiteSpace(textBox_Telefono.Text) ||
-               string.IsNullOrWhiteSpace(textBox_Mail.Text))
+               string.IsNullOrWhiteSpace(textBox_TelefonoTutor.Text) ||
+               string.IsNullOrWhiteSpace(textBox_MailTutor.Text))
             {
                 MessageBox.Show("Rellená todos los campos, son obligatorios.",
                                 "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -334,11 +344,11 @@ namespace BioVet_Technology
                 return false;
             }
 
-            if (textBox_Telefono.Text.Length < 11) // Verifica que el teléfono tenga los 10 dígitos más el espacio (ej: 2262 667587)
+            if (textBox_TelefonoTutor.Text.Length < 11) // Verifica que el teléfono tenga los 10 dígitos más el espacio (ej: 2262 667587)
             {
                 MessageBox.Show("El teléfono debe tener 10 dígitos (ej: 2262 667587).",
                                 "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                textBox_Telefono.Focus();
+                textBox_TelefonoTutor.Focus();
                 return false;
             }
 

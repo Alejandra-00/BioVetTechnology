@@ -32,36 +32,27 @@ namespace BioVet_Technology
             }
         }
 
-        public static List<Tutores> Buscar(string texto)
+        public static int Buscar(string texto)
         {
-            List<Tutores> coincide = new List<Tutores>();
-            List<Tutores> NoCoincide = new List<Tutores>();
-
-            string filtrar = texto;
+            int indice = 0;
+            int coincidencia = 0;
 
             foreach (Tutores tutor in Diccionario.Values)
             {
-                if (string.IsNullOrEmpty(filtrar))
+                if (tutor.Mail.StartsWith(texto, StringComparison.OrdinalIgnoreCase))
                 {
-                    coincide.Add(tutor);
+                    return indice; // Devuelve la posición exacta apenas encuentra uno que empiece igual
                 }
-                else
-                {
-                    string mail = tutor.Mail.ToString();
 
-                    if (mail.StartsWith(filtrar))
-                    {
-                        coincide.Add(tutor);
-                    }
-                    else if (mail.Contains(filtrar))
-                    {
-                        NoCoincide.Add(tutor);
-                    }
+                if (coincidencia == 0 && tutor.Mail.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    coincidencia = indice; // Guarda el primero que lo contenga por si ninguno empieza igual
                 }
+
+                indice++;
             }
 
-            coincide.AddRange(NoCoincide);
-            return coincide;
+            return coincidencia;
         }
     }
 }

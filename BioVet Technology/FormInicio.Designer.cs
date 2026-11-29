@@ -42,6 +42,7 @@
             administrarInformesToolStripMenuItem = new ToolStripMenuItem();
             cerrarToolStripMenuItem = new ToolStripMenuItem();
             pictureLaboratorio = new PictureBox();
+            imprimirTutoresToolStripMenuItem = new ToolStripMenuItem();
             menuInicio.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureLaboratorio).BeginInit();
             SuspendLayout();
@@ -102,7 +103,7 @@
             // 
             // cargarTutorToolStripMenuItem
             // 
-            cargarTutorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarTutoresToolStripMenuItem });
+            cargarTutorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarTutoresToolStripMenuItem, imprimirTutoresToolStripMenuItem });
             cargarTutorToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cargarTutorToolStripMenuItem.ForeColor = Color.White;
             cargarTutorToolStripMenuItem.Margin = new Padding(0, 80, 0, 0);
@@ -180,6 +181,12 @@
             pictureLaboratorio.TabIndex = 2;
             pictureLaboratorio.TabStop = false;
             // 
+            // imprimirTutoresToolStripMenuItem
+            // 
+            imprimirTutoresToolStripMenuItem.Name = "imprimirTutoresToolStripMenuItem";
+            imprimirTutoresToolStripMenuItem.Size = new Size(568, 54);
+            imprimirTutoresToolStripMenuItem.Text = "Imprimir tutores";
+            // 
             // FormInicio
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -219,5 +226,6 @@
         private ToolStripMenuItem administrarInformesToolStripMenuItem;
         private ToolStripMenuItem cerrarToolStripMenuItem;
         private PictureBox pictureLaboratorio;
+        private ToolStripMenuItem imprimirTutoresToolStripMenuItem;
     }
 }

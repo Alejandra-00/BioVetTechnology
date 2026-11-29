@@ -33,6 +33,7 @@
             textBox_BuscarTutor = new TextBox();
             buttonBuscar = new Button();
             panelBuscar = new Panel();
+            labelBuscar = new Label();
             panelDeco = new Panel();
             pictureBoxLogo = new PictureBox();
             labelApartado = new Label();
@@ -40,45 +41,42 @@
             groupBoxAcepCan = new GroupBox();
             buttonAceptar = new Button();
             buttonCancelar = new Button();
-            label_Mail = new Label();
-            textBox_Mail = new TextBox();
-            label_Telefono = new Label();
-            textBox_Telefono = new TextBox();
-            checkBox_TutorActivo = new CheckBox();
-            label_NombreTutor = new Label();
-            label_IdTutor = new Label();
-            textBox_NombreTutor = new TextBox();
-            textBox_IdTutor = new TextBox();
             groupBoxAcciones = new GroupBox();
-            buttonImprimir = new Button();
             buttonAgregar = new Button();
             buttonModificar = new Button();
-            panelDetallesTutor = new Panel();
+            textBox_MailTutor = new TextBox();
+            textBox_IdTutor = new TextBox();
+            label_MailTutor = new Label();
+            label_IdTutor = new Label();
+            label_TelefonoTutor = new Label();
+            label_NombreTutor = new Label();
+            textBox_TelefonoTutor = new TextBox();
+            checkBox_TutorActivo = new CheckBox();
+            textBox_NombreTutor = new TextBox();
             panelBuscar.SuspendLayout();
             panelDeco.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
             groupBoxAcepCan.SuspendLayout();
             groupBoxAcciones.SuspendLayout();
-            panelDetallesTutor.SuspendLayout();
             SuspendLayout();
             // 
             // listBox_SelectTutores
             // 
             listBox_SelectTutores.FormattingEnabled = true;
-            listBox_SelectTutores.Location = new Point(450, 77);
+            listBox_SelectTutores.Location = new Point(230, 78);
             listBox_SelectTutores.Name = "listBox_SelectTutores";
             listBox_SelectTutores.ScrollAlwaysVisible = true;
-            listBox_SelectTutores.Size = new Size(950, 164);
+            listBox_SelectTutores.Size = new Size(954, 388);
             listBox_SelectTutores.TabIndex = 31;
             listBox_SelectTutores.Visible = false;
             // 
             // textBox_BuscarTutor
             // 
             textBox_BuscarTutor.CharacterCasing = CharacterCasing.Lower;
-            textBox_BuscarTutor.Location = new Point(452, 149);
+            textBox_BuscarTutor.Location = new Point(230, 19);
             textBox_BuscarTutor.Multiline = true;
             textBox_BuscarTutor.Name = "textBox_BuscarTutor";
-            textBox_BuscarTutor.Size = new Size(950, 58);
+            textBox_BuscarTutor.Size = new Size(954, 58);
             textBox_BuscarTutor.TabIndex = 30;
             textBox_BuscarTutor.TextChanged += textBox_BuscarTutor_TextChanged;
             textBox_BuscarTutor.KeyDown += textBox_BuscarTutor_KeyDown;
@@ -89,7 +87,7 @@
             buttonBuscar.BackColor = Color.MidnightBlue;
             buttonBuscar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonBuscar.ForeColor = Color.White;
-            buttonBuscar.Location = new Point(2230, 19);
+            buttonBuscar.Location = new Point(1961, 19);
             buttonBuscar.Name = "buttonBuscar";
             buttonBuscar.Size = new Size(242, 58);
             buttonBuscar.TabIndex = 28;
@@ -99,12 +97,26 @@
             // panelBuscar
             // 
             panelBuscar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            panelBuscar.Controls.Add(labelBuscar);
             panelBuscar.Controls.Add(buttonBuscar);
+            panelBuscar.Controls.Add(textBox_BuscarTutor);
             panelBuscar.Controls.Add(listBox_SelectTutores);
-            panelBuscar.Location = new Point(2, 130);
+            panelBuscar.Location = new Point(2, 182);
             panelBuscar.Name = "panelBuscar";
-            panelBuscar.Size = new Size(1817, 259);
+            panelBuscar.Size = new Size(1279, 476);
             panelBuscar.TabIndex = 29;
+            // 
+            // labelBuscar
+            // 
+            labelBuscar.AutoSize = true;
+            labelBuscar.BackColor = Color.MidnightBlue;
+            labelBuscar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
+            labelBuscar.ForeColor = Color.White;
+            labelBuscar.Location = new Point(36, 19);
+            labelBuscar.Name = "labelBuscar";
+            labelBuscar.Size = new Size(169, 45);
+            labelBuscar.TabIndex = 73;
+            labelBuscar.Text = "BUSCAR";
             // 
             // panelDeco
             // 
@@ -115,7 +127,7 @@
             panelDeco.Controls.Add(buttonCerrarTutores);
             panelDeco.Location = new Point(2, 2);
             panelDeco.Name = "panelDeco";
-            panelDeco.Size = new Size(1817, 78);
+            panelDeco.Size = new Size(1279, 78);
             panelDeco.TabIndex = 28;
             // 
             // pictureBoxLogo
@@ -147,7 +159,7 @@
             buttonCerrarTutores.FlatStyle = FlatStyle.Flat;
             buttonCerrarTutores.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonCerrarTutores.ForeColor = Color.White;
-            buttonCerrarTutores.Location = new Point(1747, 10);
+            buttonCerrarTutores.Location = new Point(1209, 10);
             buttonCerrarTutores.Name = "buttonCerrarTutores";
             buttonCerrarTutores.Size = new Size(57, 58);
             buttonCerrarTutores.TabIndex = 32;
@@ -161,7 +173,7 @@
             groupBoxAcepCan.Controls.Add(buttonAceptar);
             groupBoxAcepCan.Controls.Add(buttonCancelar);
             groupBoxAcepCan.Enabled = false;
-            groupBoxAcepCan.Location = new Point(691, 845);
+            groupBoxAcepCan.Location = new Point(383, 664);
             groupBoxAcepCan.Name = "groupBoxAcepCan";
             groupBoxAcepCan.Size = new Size(496, 130);
             groupBoxAcepCan.TabIndex = 71;
@@ -194,123 +206,22 @@
             buttonCancelar.UseVisualStyleBackColor = false;
             buttonCancelar.Click += buttonCancelar_Click;
             // 
-            // label_Mail
-            // 
-            label_Mail.AutoSize = true;
-            label_Mail.Font = new Font("Arial", 9F);
-            label_Mail.Location = new Point(20, 328);
-            label_Mail.Name = "label_Mail";
-            label_Mail.Size = new Size(55, 27);
-            label_Mail.TabIndex = 70;
-            label_Mail.Text = "Mail";
-            // 
-            // textBox_Mail
-            // 
-            textBox_Mail.CharacterCasing = CharacterCasing.Lower;
-            textBox_Mail.Location = new Point(20, 357);
-            textBox_Mail.Margin = new Padding(2);
-            textBox_Mail.Multiline = true;
-            textBox_Mail.Name = "textBox_Mail";
-            textBox_Mail.Size = new Size(1228, 57);
-            textBox_Mail.TabIndex = 69;
-            // 
-            // label_Telefono
-            // 
-            label_Telefono.AutoSize = true;
-            label_Telefono.Font = new Font("Arial", 9F);
-            label_Telefono.Location = new Point(20, 229);
-            label_Telefono.Name = "label_Telefono";
-            label_Telefono.Size = new Size(102, 27);
-            label_Telefono.TabIndex = 68;
-            label_Telefono.Text = "Teléfono";
-            // 
-            // textBox_Telefono
-            // 
-            textBox_Telefono.Location = new Point(20, 258);
-            textBox_Telefono.Margin = new Padding(2);
-            textBox_Telefono.MaxLength = 10;
-            textBox_Telefono.Multiline = true;
-            textBox_Telefono.Name = "textBox_Telefono";
-            textBox_Telefono.Size = new Size(1228, 57);
-            textBox_Telefono.TabIndex = 67;
-            // 
-            // checkBox_TutorActivo
-            // 
-            checkBox_TutorActivo.AutoSize = true;
-            checkBox_TutorActivo.Font = new Font("Arial", 9F);
-            checkBox_TutorActivo.Location = new Point(20, 427);
-            checkBox_TutorActivo.Name = "checkBox_TutorActivo";
-            checkBox_TutorActivo.Size = new Size(107, 31);
-            checkBox_TutorActivo.TabIndex = 66;
-            checkBox_TutorActivo.Text = "Activo";
-            checkBox_TutorActivo.UseVisualStyleBackColor = true;
-            // 
-            // label_NombreTutor
-            // 
-            label_NombreTutor.AutoSize = true;
-            label_NombreTutor.Font = new Font("Arial", 9F);
-            label_NombreTutor.Location = new Point(20, 125);
-            label_NombreTutor.Name = "label_NombreTutor";
-            label_NombreTutor.Size = new Size(97, 27);
-            label_NombreTutor.TabIndex = 65;
-            label_NombreTutor.Text = "Nombre";
-            // 
-            // label_IdTutor
-            // 
-            label_IdTutor.AutoSize = true;
-            label_IdTutor.Font = new Font("Arial", 9F);
-            label_IdTutor.Location = new Point(20, 18);
-            label_IdTutor.Name = "label_IdTutor";
-            label_IdTutor.Size = new Size(35, 27);
-            label_IdTutor.TabIndex = 64;
-            label_IdTutor.Text = "ID";
-            // 
-            // textBox_NombreTutor
-            // 
-            textBox_NombreTutor.Location = new Point(20, 158);
-            textBox_NombreTutor.Multiline = true;
-            textBox_NombreTutor.Name = "textBox_NombreTutor";
-            textBox_NombreTutor.Size = new Size(1228, 57);
-            textBox_NombreTutor.TabIndex = 63;
-            // 
-            // textBox_IdTutor
-            // 
-            textBox_IdTutor.Location = new Point(20, 53);
-            textBox_IdTutor.Multiline = true;
-            textBox_IdTutor.Name = "textBox_IdTutor";
-            textBox_IdTutor.Size = new Size(1228, 58);
-            textBox_IdTutor.TabIndex = 62;
-            // 
             // groupBoxAcciones
             // 
-            groupBoxAcciones.AutoSize = true;
-            groupBoxAcciones.Controls.Add(buttonImprimir);
             groupBoxAcciones.Controls.Add(buttonAgregar);
             groupBoxAcciones.Controls.Add(buttonModificar);
-            groupBoxAcciones.Location = new Point(2, 397);
+            groupBoxAcciones.Location = new Point(5, 67);
             groupBoxAcciones.Name = "groupBoxAcciones";
-            groupBoxAcciones.Size = new Size(255, 251);
+            groupBoxAcciones.Size = new Size(496, 97);
             groupBoxAcciones.TabIndex = 26;
             groupBoxAcciones.TabStop = false;
-            // 
-            // buttonImprimir
-            // 
-            buttonImprimir.BackColor = Color.MidnightBlue;
-            buttonImprimir.Font = new Font("Arial Black", 12F, FontStyle.Bold);
-            buttonImprimir.ForeColor = Color.White;
-            buttonImprimir.Location = new Point(6, 27);
-            buttonImprimir.Name = "buttonImprimir";
-            buttonImprimir.Size = new Size(242, 58);
-            buttonImprimir.TabIndex = 24;
-            buttonImprimir.Text = "IMPRIMIR";
-            buttonImprimir.UseVisualStyleBackColor = false;
             // 
             // buttonAgregar
             // 
             buttonAgregar.BackColor = Color.MidnightBlue;
             buttonAgregar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonAgregar.ForeColor = Color.White;
-            buttonAgregar.Location = new Point(6, 91);
+            buttonAgregar.Location = new Point(0, 28);
             buttonAgregar.Name = "buttonAgregar";
             buttonAgregar.Size = new Size(242, 58);
             buttonAgregar.TabIndex = 0;
@@ -321,47 +232,148 @@
             // buttonModificar
             // 
             buttonModificar.BackColor = Color.MidnightBlue;
-            buttonModificar.Enabled = false;
             buttonModificar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonModificar.ForeColor = Color.White;
-            buttonModificar.Location = new Point(6, 155);
+            buttonModificar.Location = new Point(248, 28);
             buttonModificar.Name = "buttonModificar";
             buttonModificar.Size = new Size(242, 58);
             buttonModificar.TabIndex = 23;
             buttonModificar.Text = "MODIFICAR";
             buttonModificar.UseVisualStyleBackColor = false;
-            buttonModificar.Visible = false;
             buttonModificar.Click += buttonModificar_Click;
             // 
-            // panelDetallesTutor
+            // textBox_MailTutor
             // 
-            panelDetallesTutor.Controls.Add(textBox_Mail);
-            panelDetallesTutor.Controls.Add(textBox_IdTutor);
-            panelDetallesTutor.Controls.Add(label_Mail);
-            panelDetallesTutor.Controls.Add(label_IdTutor);
-            panelDetallesTutor.Controls.Add(label_Telefono);
-            panelDetallesTutor.Controls.Add(label_NombreTutor);
-            panelDetallesTutor.Controls.Add(textBox_Telefono);
-            panelDetallesTutor.Controls.Add(checkBox_TutorActivo);
-            panelDetallesTutor.Controls.Add(textBox_NombreTutor);
-            panelDetallesTutor.Enabled = false;
-            panelDetallesTutor.Location = new Point(362, 422);
-            panelDetallesTutor.Name = "panelDetallesTutor";
-            panelDetallesTutor.Size = new Size(1250, 462);
-            panelDetallesTutor.TabIndex = 72;
-            panelDetallesTutor.Visible = false;
+            textBox_MailTutor.BackColor = Color.White;
+            textBox_MailTutor.BorderStyle = BorderStyle.FixedSingle;
+            textBox_MailTutor.CharacterCasing = CharacterCasing.Lower;
+            textBox_MailTutor.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_MailTutor.ForeColor = Color.Black;
+            textBox_MailTutor.Location = new Point(350, 507);
+            textBox_MailTutor.Margin = new Padding(2);
+            textBox_MailTutor.Multiline = true;
+            textBox_MailTutor.Name = "textBox_MailTutor";
+            textBox_MailTutor.Size = new Size(389, 50);
+            textBox_MailTutor.TabIndex = 78;
+            textBox_MailTutor.Visible = false;
+            // 
+            // textBox_IdTutor
+            // 
+            textBox_IdTutor.BackColor = Color.White;
+            textBox_IdTutor.BorderStyle = BorderStyle.FixedSingle;
+            textBox_IdTutor.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_IdTutor.ForeColor = Color.Black;
+            textBox_IdTutor.Location = new Point(350, 396);
+            textBox_IdTutor.Multiline = true;
+            textBox_IdTutor.Name = "textBox_IdTutor";
+            textBox_IdTutor.Size = new Size(220, 50);
+            textBox_IdTutor.TabIndex = 71;
+            textBox_IdTutor.Visible = false;
+            // 
+            // label_MailTutor
+            // 
+            label_MailTutor.AutoSize = true;
+            label_MailTutor.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_MailTutor.Location = new Point(177, 519);
+            label_MailTutor.Name = "label_MailTutor";
+            label_MailTutor.Size = new Size(78, 38);
+            label_MailTutor.TabIndex = 79;
+            label_MailTutor.Text = "Mail";
+            label_MailTutor.Visible = false;
+            // 
+            // label_IdTutor
+            // 
+            label_IdTutor.AutoSize = true;
+            label_IdTutor.BackColor = SystemColors.Control;
+            label_IdTutor.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_IdTutor.ForeColor = SystemColors.ActiveCaptionText;
+            label_IdTutor.Location = new Point(177, 408);
+            label_IdTutor.Name = "label_IdTutor";
+            label_IdTutor.Size = new Size(49, 38);
+            label_IdTutor.TabIndex = 73;
+            label_IdTutor.Text = "ID";
+            label_IdTutor.Visible = false;
+            // 
+            // label_TelefonoTutor
+            // 
+            label_TelefonoTutor.AutoSize = true;
+            label_TelefonoTutor.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_TelefonoTutor.Location = new Point(177, 573);
+            label_TelefonoTutor.Name = "label_TelefonoTutor";
+            label_TelefonoTutor.Size = new Size(145, 38);
+            label_TelefonoTutor.TabIndex = 77;
+            label_TelefonoTutor.Text = "Teléfono";
+            label_TelefonoTutor.Visible = false;
+            // 
+            // label_NombreTutor
+            // 
+            label_NombreTutor.AutoSize = true;
+            label_NombreTutor.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_NombreTutor.Location = new Point(177, 464);
+            label_NombreTutor.Name = "label_NombreTutor";
+            label_NombreTutor.Size = new Size(132, 38);
+            label_NombreTutor.TabIndex = 74;
+            label_NombreTutor.Text = "Nombre";
+            label_NombreTutor.Visible = false;
+            // 
+            // textBox_TelefonoTutor
+            // 
+            textBox_TelefonoTutor.BackColor = Color.White;
+            textBox_TelefonoTutor.BorderStyle = BorderStyle.FixedSingle;
+            textBox_TelefonoTutor.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_TelefonoTutor.ForeColor = Color.Black;
+            textBox_TelefonoTutor.Location = new Point(350, 561);
+            textBox_TelefonoTutor.Margin = new Padding(2);
+            textBox_TelefonoTutor.MaxLength = 10;
+            textBox_TelefonoTutor.Multiline = true;
+            textBox_TelefonoTutor.Name = "textBox_TelefonoTutor";
+            textBox_TelefonoTutor.Size = new Size(389, 50);
+            textBox_TelefonoTutor.TabIndex = 76;
+            textBox_TelefonoTutor.Visible = false;
+            // 
+            // checkBox_TutorActivo
+            // 
+            checkBox_TutorActivo.AutoSize = true;
+            checkBox_TutorActivo.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            checkBox_TutorActivo.Location = new Point(350, 616);
+            checkBox_TutorActivo.Name = "checkBox_TutorActivo";
+            checkBox_TutorActivo.Size = new Size(143, 42);
+            checkBox_TutorActivo.TabIndex = 75;
+            checkBox_TutorActivo.Text = "Activo";
+            checkBox_TutorActivo.UseVisualStyleBackColor = true;
+            checkBox_TutorActivo.Visible = false;
+            // 
+            // textBox_NombreTutor
+            // 
+            textBox_NombreTutor.BackColor = Color.White;
+            textBox_NombreTutor.BorderStyle = BorderStyle.FixedSingle;
+            textBox_NombreTutor.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_NombreTutor.ForeColor = Color.Black;
+            textBox_NombreTutor.Location = new Point(350, 452);
+            textBox_NombreTutor.Multiline = true;
+            textBox_NombreTutor.Name = "textBox_NombreTutor";
+            textBox_NombreTutor.Size = new Size(560, 50);
+            textBox_NombreTutor.TabIndex = 72;
+            textBox_NombreTutor.Visible = false;
             // 
             // FormTutores
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1818, 1222);
-            Controls.Add(groupBoxAcciones);
-            Controls.Add(groupBoxAcepCan);
-            Controls.Add(textBox_BuscarTutor);
+            ClientSize = new Size(1280, 846);
             Controls.Add(panelBuscar);
+            Controls.Add(groupBoxAcepCan);
             Controls.Add(panelDeco);
-            Controls.Add(panelDetallesTutor);
+            Controls.Add(textBox_TelefonoTutor);
+            Controls.Add(label_TelefonoTutor);
+            Controls.Add(textBox_MailTutor);
+            Controls.Add(textBox_IdTutor);
+            Controls.Add(label_MailTutor);
+            Controls.Add(label_IdTutor);
+            Controls.Add(textBox_NombreTutor);
+            Controls.Add(checkBox_TutorActivo);
+            Controls.Add(label_NombreTutor);
+            Controls.Add(groupBoxAcciones);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "FormTutores";
@@ -370,13 +382,12 @@
             Activated += FormTutores_Activated;
             FormClosing += FormTutores_FormClosing;
             panelBuscar.ResumeLayout(false);
+            panelBuscar.PerformLayout();
             panelDeco.ResumeLayout(false);
             panelDeco.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
             groupBoxAcepCan.ResumeLayout(false);
             groupBoxAcciones.ResumeLayout(false);
-            panelDetallesTutor.ResumeLayout(false);
-            panelDetallesTutor.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -392,21 +403,20 @@
         private GroupBox groupBoxAcepCan;
         private Button buttonAceptar;
         private Button buttonCancelar;
-        private Label label_Mail;
-        private TextBox textBox_Mail;
-        private Label label_Telefono;
-        private TextBox textBox_Telefono;
-        private CheckBox checkBox_TutorActivo;
-        private Label label_NombreTutor;
-        private Label label_IdTutor;
-        private TextBox textBox_NombreTutor;
-        private TextBox textBox_IdTutor;
         private GroupBox groupBoxAcciones;
-        private Button buttonImprimir;
         private Button buttonAgregar;
         private Button buttonModificar;
-        private Panel panelDetallesTutor;
         private Label labelApartado;
         private PictureBox pictureBoxLogo;
+        private Label labelBuscar;
+        private TextBox textBox_MailTutor;
+        private TextBox textBox_IdTutor;
+        private Label label_MailTutor;
+        private Label label_IdTutor;
+        private Label label_TelefonoTutor;
+        private Label label_NombreTutor;
+        private TextBox textBox_TelefonoTutor;
+        private CheckBox checkBox_TutorActivo;
+        private TextBox textBox_NombreTutor;
     }
 }

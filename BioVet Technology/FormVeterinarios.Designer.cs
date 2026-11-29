@@ -28,60 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panelDeco = new Panel();
-            buttonCerrarVeterinarios = new Button();
             groupBoxAcepCan = new GroupBox();
             buttonAceptar = new Button();
             buttonCancelar = new Button();
-            textBox_Mail = new TextBox();
-            textBox_Telefono = new TextBox();
-            label_NombreEstudio = new Label();
-            label_IdEstudio = new Label();
-            textBox_NombreVeterinario = new TextBox();
-            textBox_IdVeterinario = new TextBox();
-            listBox_SelectVeterinarios = new ListBox();
-            textBox_BuscarVeterinarios = new TextBox();
-            panelBuscar = new Panel();
-            buttonBuscarVeterinario = new Button();
+            panelDeco = new Panel();
+            pictureBoxLogo = new PictureBox();
+            labelApartado = new Label();
+            panelBuscarVeterinario = new Panel();
+            labelBuscar = new Label();
             buttonBuscar = new Button();
-            label_Telefono = new Label();
-            label_Mail = new Label();
+            textBox_BuscarVeterinario = new TextBox();
+            listBox_SelectVeterinarios = new ListBox();
+            textBox_TelefonoVeterinario = new TextBox();
+            label_TelefonoVeterinario = new Label();
+            textBox_MailVeterinario = new TextBox();
+            textBox_IdVeterinario = new TextBox();
+            label_MailVeterinario = new Label();
+            label_IdVeterinario = new Label();
+            textBox_NombreVeterinario = new TextBox();
             checkBox_VeterinarioActivo = new CheckBox();
+            label_NombreVeterinario = new Label();
             groupBoxAcciones = new GroupBox();
-            buttonImprimir = new Button();
             buttonAgregar = new Button();
             buttonModificar = new Button();
-            panelDeco.SuspendLayout();
+            buttonCerrarVeterinarios = new Button();
             groupBoxAcepCan.SuspendLayout();
-            panelBuscar.SuspendLayout();
+            panelDeco.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
+            panelBuscarVeterinario.SuspendLayout();
             groupBoxAcciones.SuspendLayout();
             SuspendLayout();
-            // 
-            // panelDeco
-            // 
-            panelDeco.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panelDeco.BackColor = Color.MidnightBlue;
-            panelDeco.Controls.Add(buttonCerrarVeterinarios);
-            panelDeco.Location = new Point(0, 1);
-            panelDeco.Name = "panelDeco";
-            panelDeco.Size = new Size(1817, 78);
-            panelDeco.TabIndex = 13;
-            // 
-            // buttonCerrarVeterinarios
-            // 
-            buttonCerrarVeterinarios.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonCerrarVeterinarios.AutoSize = true;
-            buttonCerrarVeterinarios.BackColor = Color.Transparent;
-            buttonCerrarVeterinarios.FlatStyle = FlatStyle.Flat;
-            buttonCerrarVeterinarios.Font = new Font("Arial Black", 12F, FontStyle.Bold);
-            buttonCerrarVeterinarios.ForeColor = Color.White;
-            buttonCerrarVeterinarios.Location = new Point(1750, 11);
-            buttonCerrarVeterinarios.Name = "buttonCerrarVeterinarios";
-            buttonCerrarVeterinarios.Size = new Size(57, 58);
-            buttonCerrarVeterinarios.TabIndex = 14;
-            buttonCerrarVeterinarios.Text = "X";
-            buttonCerrarVeterinarios.UseVisualStyleBackColor = false;
-            buttonCerrarVeterinarios.Click += buttonCerrarVeterinarios_Click;
             // 
             // groupBoxAcepCan
             // 
@@ -89,11 +65,12 @@
             groupBoxAcepCan.Controls.Add(buttonAceptar);
             groupBoxAcepCan.Controls.Add(buttonCancelar);
             groupBoxAcepCan.Enabled = false;
-            groupBoxAcepCan.Location = new Point(689, 845);
+            groupBoxAcepCan.Location = new Point(383, 664);
             groupBoxAcepCan.Name = "groupBoxAcepCan";
             groupBoxAcepCan.Size = new Size(496, 130);
-            groupBoxAcepCan.TabIndex = 60;
+            groupBoxAcepCan.TabIndex = 83;
             groupBoxAcepCan.TabStop = false;
+            groupBoxAcepCan.Visible = false;
             // 
             // buttonAceptar
             // 
@@ -119,102 +96,62 @@
             buttonCancelar.Text = "CANCELAR";
             buttonCancelar.UseVisualStyleBackColor = false;
             // 
-            // textBox_Mail
+            // panelDeco
             // 
-            textBox_Mail.Enabled = false;
-            textBox_Mail.Location = new Point(374, 776);
-            textBox_Mail.Multiline = true;
-            textBox_Mail.Name = "textBox_Mail";
-            textBox_Mail.Size = new Size(1227, 57);
-            textBox_Mail.TabIndex = 54;
+            panelDeco.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panelDeco.BackColor = Color.MidnightBlue;
+            panelDeco.Controls.Add(buttonCerrarVeterinarios);
+            panelDeco.Controls.Add(pictureBoxLogo);
+            panelDeco.Controls.Add(labelApartado);
+            panelDeco.Location = new Point(2, 2);
+            panelDeco.Name = "panelDeco";
+            panelDeco.Size = new Size(1279, 78);
+            panelDeco.TabIndex = 81;
             // 
-            // textBox_Telefono
+            // pictureBoxLogo
             // 
-            textBox_Telefono.Enabled = false;
-            textBox_Telefono.Location = new Point(374, 676);
-            textBox_Telefono.Multiline = true;
-            textBox_Telefono.Name = "textBox_Telefono";
-            textBox_Telefono.Size = new Size(1227, 57);
-            textBox_Telefono.TabIndex = 52;
+            pictureBoxLogo.Image = Properties.Resources.DESKNOVA__1_;
+            pictureBoxLogo.Location = new Point(3, 3);
+            pictureBoxLogo.Name = "pictureBoxLogo";
+            pictureBoxLogo.Size = new Size(81, 72);
+            pictureBoxLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBoxLogo.TabIndex = 73;
+            pictureBoxLogo.TabStop = false;
             // 
-            // label_NombreEstudio
+            // labelApartado
             // 
-            label_NombreEstudio.AutoSize = true;
-            label_NombreEstudio.Enabled = false;
-            label_NombreEstudio.Font = new Font("Arial", 9F);
-            label_NombreEstudio.Location = new Point(374, 542);
-            label_NombreEstudio.Name = "label_NombreEstudio";
-            label_NombreEstudio.Size = new Size(97, 27);
-            label_NombreEstudio.TabIndex = 50;
-            label_NombreEstudio.Text = "Nombre";
+            labelApartado.AutoSize = true;
+            labelApartado.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelApartado.ForeColor = Color.White;
+            labelApartado.Location = new Point(93, 22);
+            labelApartado.Name = "labelApartado";
+            labelApartado.Size = new Size(157, 37);
+            labelApartado.TabIndex = 29;
+            labelApartado.Text = "Apartado";
             // 
-            // label_IdEstudio
+            // panelBuscarVeterinario
             // 
-            label_IdEstudio.AutoSize = true;
-            label_IdEstudio.Enabled = false;
-            label_IdEstudio.Font = new Font("Arial", 9F);
-            label_IdEstudio.Location = new Point(374, 436);
-            label_IdEstudio.Name = "label_IdEstudio";
-            label_IdEstudio.Size = new Size(35, 27);
-            label_IdEstudio.TabIndex = 49;
-            label_IdEstudio.Text = "ID";
+            panelBuscarVeterinario.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            panelBuscarVeterinario.Controls.Add(labelBuscar);
+            panelBuscarVeterinario.Controls.Add(buttonBuscar);
+            panelBuscarVeterinario.Controls.Add(textBox_BuscarVeterinario);
+            panelBuscarVeterinario.Controls.Add(listBox_SelectVeterinarios);
+            panelBuscarVeterinario.Location = new Point(2, 182);
+            panelBuscarVeterinario.Name = "panelBuscarVeterinario";
+            panelBuscarVeterinario.Size = new Size(1279, 476);
+            panelBuscarVeterinario.TabIndex = 82;
             // 
-            // textBox_NombreVeterinario
+            // labelBuscar
             // 
-            textBox_NombreVeterinario.Enabled = false;
-            textBox_NombreVeterinario.Location = new Point(374, 577);
-            textBox_NombreVeterinario.Multiline = true;
-            textBox_NombreVeterinario.Name = "textBox_NombreVeterinario";
-            textBox_NombreVeterinario.Size = new Size(1227, 57);
-            textBox_NombreVeterinario.TabIndex = 48;
-            // 
-            // textBox_IdVeterinario
-            // 
-            textBox_IdVeterinario.Enabled = false;
-            textBox_IdVeterinario.Location = new Point(374, 471);
-            textBox_IdVeterinario.Multiline = true;
-            textBox_IdVeterinario.Name = "textBox_IdVeterinario";
-            textBox_IdVeterinario.Size = new Size(1227, 58);
-            textBox_IdVeterinario.TabIndex = 47;
-            // 
-            // listBox_SelectVeterinarios
-            // 
-            listBox_SelectVeterinarios.FormattingEnabled = true;
-            listBox_SelectVeterinarios.Location = new Point(451, 208);
-            listBox_SelectVeterinarios.Name = "listBox_SelectVeterinarios";
-            listBox_SelectVeterinarios.Size = new Size(949, 164);
-            listBox_SelectVeterinarios.TabIndex = 45;
-            // 
-            // textBox_BuscarVeterinarios
-            // 
-            textBox_BuscarVeterinarios.Location = new Point(451, 150);
-            textBox_BuscarVeterinarios.Multiline = true;
-            textBox_BuscarVeterinarios.Name = "textBox_BuscarVeterinarios";
-            textBox_BuscarVeterinarios.Size = new Size(949, 58);
-            textBox_BuscarVeterinarios.TabIndex = 44;
-            // 
-            // panelBuscar
-            // 
-            panelBuscar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            panelBuscar.Controls.Add(buttonBuscarVeterinario);
-            panelBuscar.Controls.Add(buttonBuscar);
-            panelBuscar.Location = new Point(0, 131);
-            panelBuscar.Name = "panelBuscar";
-            panelBuscar.Size = new Size(1817, 260);
-            panelBuscar.TabIndex = 43;
-            // 
-            // buttonBuscarVeterinario
-            // 
-            buttonBuscarVeterinario.Anchor = AnchorStyles.Top;
-            buttonBuscarVeterinario.BackColor = Color.MidnightBlue;
-            buttonBuscarVeterinario.Font = new Font("Arial Black", 12F, FontStyle.Bold);
-            buttonBuscarVeterinario.ForeColor = Color.White;
-            buttonBuscarVeterinario.Location = new Point(1420, 19);
-            buttonBuscarVeterinario.Name = "buttonBuscarVeterinario";
-            buttonBuscarVeterinario.Size = new Size(242, 58);
-            buttonBuscarVeterinario.TabIndex = 64;
-            buttonBuscarVeterinario.Text = "BUSCAR";
-            buttonBuscarVeterinario.UseVisualStyleBackColor = false;
+            labelBuscar.AutoSize = true;
+            labelBuscar.BackColor = Color.MidnightBlue;
+            labelBuscar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
+            labelBuscar.ForeColor = Color.White;
+            labelBuscar.Location = new Point(36, 19);
+            labelBuscar.Name = "labelBuscar";
+            labelBuscar.Size = new Size(169, 45);
+            labelBuscar.TabIndex = 73;
+            labelBuscar.Text = "BUSCAR";
             // 
             // buttonBuscar
             // 
@@ -222,81 +159,164 @@
             buttonBuscar.BackColor = Color.MidnightBlue;
             buttonBuscar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonBuscar.ForeColor = Color.White;
-            buttonBuscar.Location = new Point(2229, 19);
+            buttonBuscar.Location = new Point(2500, 19);
             buttonBuscar.Name = "buttonBuscar";
             buttonBuscar.Size = new Size(242, 58);
             buttonBuscar.TabIndex = 28;
             buttonBuscar.Text = "BUSCAR";
             buttonBuscar.UseVisualStyleBackColor = false;
             // 
-            // label_Telefono
+            // textBox_BuscarVeterinario
             // 
-            label_Telefono.AutoSize = true;
-            label_Telefono.Enabled = false;
-            label_Telefono.Font = new Font("Arial", 9F);
-            label_Telefono.Location = new Point(374, 646);
-            label_Telefono.Name = "label_Telefono";
-            label_Telefono.Size = new Size(102, 27);
-            label_Telefono.TabIndex = 61;
-            label_Telefono.Text = "Teléfono";
+            textBox_BuscarVeterinario.CharacterCasing = CharacterCasing.Lower;
+            textBox_BuscarVeterinario.Location = new Point(230, 19);
+            textBox_BuscarVeterinario.Multiline = true;
+            textBox_BuscarVeterinario.Name = "textBox_BuscarVeterinario";
+            textBox_BuscarVeterinario.Size = new Size(954, 58);
+            textBox_BuscarVeterinario.TabIndex = 30;
             // 
-            // label_Mail
+            // listBox_SelectVeterinarios
             // 
-            label_Mail.AutoSize = true;
-            label_Mail.Enabled = false;
-            label_Mail.Font = new Font("Arial", 9F);
-            label_Mail.Location = new Point(374, 746);
-            label_Mail.Name = "label_Mail";
-            label_Mail.Size = new Size(55, 27);
-            label_Mail.TabIndex = 62;
-            label_Mail.Text = "Mail";
+            listBox_SelectVeterinarios.FormattingEnabled = true;
+            listBox_SelectVeterinarios.Location = new Point(230, 78);
+            listBox_SelectVeterinarios.Name = "listBox_SelectVeterinarios";
+            listBox_SelectVeterinarios.ScrollAlwaysVisible = true;
+            listBox_SelectVeterinarios.Size = new Size(954, 388);
+            listBox_SelectVeterinarios.TabIndex = 31;
+            listBox_SelectVeterinarios.Visible = false;
+            // 
+            // textBox_TelefonoVeterinario
+            // 
+            textBox_TelefonoVeterinario.BackColor = Color.White;
+            textBox_TelefonoVeterinario.BorderStyle = BorderStyle.FixedSingle;
+            textBox_TelefonoVeterinario.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_TelefonoVeterinario.ForeColor = Color.Black;
+            textBox_TelefonoVeterinario.Location = new Point(350, 561);
+            textBox_TelefonoVeterinario.Margin = new Padding(2);
+            textBox_TelefonoVeterinario.MaxLength = 10;
+            textBox_TelefonoVeterinario.Multiline = true;
+            textBox_TelefonoVeterinario.Name = "textBox_TelefonoVeterinario";
+            textBox_TelefonoVeterinario.Size = new Size(389, 50);
+            textBox_TelefonoVeterinario.TabIndex = 89;
+            textBox_TelefonoVeterinario.Visible = false;
+            // 
+            // label_TelefonoVeterinario
+            // 
+            label_TelefonoVeterinario.AutoSize = true;
+            label_TelefonoVeterinario.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_TelefonoVeterinario.Location = new Point(177, 573);
+            label_TelefonoVeterinario.Name = "label_TelefonoVeterinario";
+            label_TelefonoVeterinario.Size = new Size(145, 38);
+            label_TelefonoVeterinario.TabIndex = 90;
+            label_TelefonoVeterinario.Text = "Teléfono";
+            label_TelefonoVeterinario.Visible = false;
+            // 
+            // textBox_MailVeterinario
+            // 
+            textBox_MailVeterinario.BackColor = Color.White;
+            textBox_MailVeterinario.BorderStyle = BorderStyle.FixedSingle;
+            textBox_MailVeterinario.CharacterCasing = CharacterCasing.Lower;
+            textBox_MailVeterinario.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_MailVeterinario.ForeColor = Color.Black;
+            textBox_MailVeterinario.Location = new Point(350, 507);
+            textBox_MailVeterinario.Margin = new Padding(2);
+            textBox_MailVeterinario.Multiline = true;
+            textBox_MailVeterinario.Name = "textBox_MailVeterinario";
+            textBox_MailVeterinario.Size = new Size(389, 50);
+            textBox_MailVeterinario.TabIndex = 91;
+            textBox_MailVeterinario.Visible = false;
+            // 
+            // textBox_IdVeterinario
+            // 
+            textBox_IdVeterinario.BackColor = Color.White;
+            textBox_IdVeterinario.BorderStyle = BorderStyle.FixedSingle;
+            textBox_IdVeterinario.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_IdVeterinario.ForeColor = Color.Black;
+            textBox_IdVeterinario.Location = new Point(350, 396);
+            textBox_IdVeterinario.Multiline = true;
+            textBox_IdVeterinario.Name = "textBox_IdVeterinario";
+            textBox_IdVeterinario.Size = new Size(220, 50);
+            textBox_IdVeterinario.TabIndex = 84;
+            textBox_IdVeterinario.Visible = false;
+            // 
+            // label_MailVeterinario
+            // 
+            label_MailVeterinario.AutoSize = true;
+            label_MailVeterinario.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_MailVeterinario.Location = new Point(177, 519);
+            label_MailVeterinario.Name = "label_MailVeterinario";
+            label_MailVeterinario.Size = new Size(78, 38);
+            label_MailVeterinario.TabIndex = 92;
+            label_MailVeterinario.Text = "Mail";
+            label_MailVeterinario.Visible = false;
+            // 
+            // label_IdVeterinario
+            // 
+            label_IdVeterinario.AutoSize = true;
+            label_IdVeterinario.BackColor = SystemColors.Control;
+            label_IdVeterinario.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_IdVeterinario.ForeColor = SystemColors.ActiveCaptionText;
+            label_IdVeterinario.Location = new Point(177, 408);
+            label_IdVeterinario.Name = "label_IdVeterinario";
+            label_IdVeterinario.Size = new Size(49, 38);
+            label_IdVeterinario.TabIndex = 86;
+            label_IdVeterinario.Text = "ID";
+            label_IdVeterinario.Visible = false;
+            // 
+            // textBox_NombreVeterinario
+            // 
+            textBox_NombreVeterinario.BackColor = Color.White;
+            textBox_NombreVeterinario.BorderStyle = BorderStyle.FixedSingle;
+            textBox_NombreVeterinario.Font = new Font("Arial", 9F, FontStyle.Bold);
+            textBox_NombreVeterinario.ForeColor = Color.Black;
+            textBox_NombreVeterinario.Location = new Point(350, 452);
+            textBox_NombreVeterinario.Multiline = true;
+            textBox_NombreVeterinario.Name = "textBox_NombreVeterinario";
+            textBox_NombreVeterinario.Size = new Size(560, 50);
+            textBox_NombreVeterinario.TabIndex = 85;
+            textBox_NombreVeterinario.Visible = false;
             // 
             // checkBox_VeterinarioActivo
             // 
             checkBox_VeterinarioActivo.AutoSize = true;
-            checkBox_VeterinarioActivo.Enabled = false;
-            checkBox_VeterinarioActivo.Location = new Point(374, 845);
+            checkBox_VeterinarioActivo.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            checkBox_VeterinarioActivo.Location = new Point(350, 616);
             checkBox_VeterinarioActivo.Name = "checkBox_VeterinarioActivo";
-            checkBox_VeterinarioActivo.Size = new Size(112, 36);
-            checkBox_VeterinarioActivo.TabIndex = 63;
+            checkBox_VeterinarioActivo.Size = new Size(143, 42);
+            checkBox_VeterinarioActivo.TabIndex = 88;
             checkBox_VeterinarioActivo.Text = "Activo";
             checkBox_VeterinarioActivo.UseVisualStyleBackColor = true;
+            checkBox_VeterinarioActivo.Visible = false;
+            // 
+            // label_NombreVeterinario
+            // 
+            label_NombreVeterinario.AutoSize = true;
+            label_NombreVeterinario.Font = new Font("Arial Black", 10F, FontStyle.Bold);
+            label_NombreVeterinario.Location = new Point(177, 464);
+            label_NombreVeterinario.Name = "label_NombreVeterinario";
+            label_NombreVeterinario.Size = new Size(132, 38);
+            label_NombreVeterinario.TabIndex = 87;
+            label_NombreVeterinario.Text = "Nombre";
+            label_NombreVeterinario.Visible = false;
             // 
             // groupBoxAcciones
             // 
-            groupBoxAcciones.AutoSize = true;
-            groupBoxAcciones.Controls.Add(buttonImprimir);
             groupBoxAcciones.Controls.Add(buttonAgregar);
             groupBoxAcciones.Controls.Add(buttonModificar);
-            groupBoxAcciones.Enabled = false;
-            groupBoxAcciones.Location = new Point(12, 397);
+            groupBoxAcciones.Location = new Point(5, 67);
             groupBoxAcciones.Name = "groupBoxAcciones";
-            groupBoxAcciones.Size = new Size(250, 263);
-            groupBoxAcciones.TabIndex = 64;
+            groupBoxAcciones.Size = new Size(496, 97);
+            groupBoxAcciones.TabIndex = 80;
             groupBoxAcciones.TabStop = false;
-            // 
-            // buttonImprimir
-            // 
-            buttonImprimir.BackColor = Color.MidnightBlue;
-            buttonImprimir.Enabled = false;
-            buttonImprimir.Font = new Font("Arial Black", 12F, FontStyle.Bold);
-            buttonImprimir.ForeColor = Color.White;
-            buttonImprimir.Location = new Point(6, 167);
-            buttonImprimir.Name = "buttonImprimir";
-            buttonImprimir.Size = new Size(232, 58);
-            buttonImprimir.TabIndex = 24;
-            buttonImprimir.Text = "IMPRIMIR";
-            buttonImprimir.UseVisualStyleBackColor = false;
             // 
             // buttonAgregar
             // 
             buttonAgregar.BackColor = Color.MidnightBlue;
-            buttonAgregar.Enabled = false;
             buttonAgregar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonAgregar.ForeColor = Color.White;
-            buttonAgregar.Location = new Point(6, 39);
+            buttonAgregar.Location = new Point(0, 28);
             buttonAgregar.Name = "buttonAgregar";
-            buttonAgregar.Size = new Size(232, 58);
+            buttonAgregar.Size = new Size(242, 58);
             buttonAgregar.TabIndex = 0;
             buttonAgregar.Text = "AGREGAR";
             buttonAgregar.UseVisualStyleBackColor = false;
@@ -304,81 +324,88 @@
             // buttonModificar
             // 
             buttonModificar.BackColor = Color.MidnightBlue;
-            buttonModificar.Enabled = false;
             buttonModificar.Font = new Font("Arial Black", 12F, FontStyle.Bold);
             buttonModificar.ForeColor = Color.White;
-            buttonModificar.Location = new Point(6, 103);
+            buttonModificar.Location = new Point(248, 28);
             buttonModificar.Name = "buttonModificar";
-            buttonModificar.Size = new Size(232, 58);
+            buttonModificar.Size = new Size(242, 58);
             buttonModificar.TabIndex = 23;
             buttonModificar.Text = "MODIFICAR";
             buttonModificar.UseVisualStyleBackColor = false;
+            // 
+            // buttonCerrarVeterinarios
+            // 
+            buttonCerrarVeterinarios.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonCerrarVeterinarios.AutoSize = true;
+            buttonCerrarVeterinarios.BackColor = Color.Transparent;
+            buttonCerrarVeterinarios.FlatStyle = FlatStyle.Flat;
+            buttonCerrarVeterinarios.Font = new Font("Arial Black", 12F, FontStyle.Bold);
+            buttonCerrarVeterinarios.ForeColor = Color.White;
+            buttonCerrarVeterinarios.Location = new Point(1209, 10);
+            buttonCerrarVeterinarios.Name = "buttonCerrarVeterinarios";
+            buttonCerrarVeterinarios.Size = new Size(57, 58);
+            buttonCerrarVeterinarios.TabIndex = 93;
+            buttonCerrarVeterinarios.Text = "X";
+            buttonCerrarVeterinarios.UseVisualStyleBackColor = false;
             // 
             // FormVeterinarios
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1819, 1292);
-            Controls.Add(groupBoxAcciones);
-            Controls.Add(checkBox_VeterinarioActivo);
-            Controls.Add(label_Mail);
-            Controls.Add(label_Telefono);
+            ClientSize = new Size(1280, 846);
+            Controls.Add(panelBuscarVeterinario);
             Controls.Add(groupBoxAcepCan);
-            Controls.Add(textBox_Mail);
-            Controls.Add(textBox_Telefono);
-            Controls.Add(label_NombreEstudio);
-            Controls.Add(label_IdEstudio);
-            Controls.Add(textBox_NombreVeterinario);
+            Controls.Add(textBox_TelefonoVeterinario);
+            Controls.Add(label_TelefonoVeterinario);
+            Controls.Add(textBox_MailVeterinario);
             Controls.Add(textBox_IdVeterinario);
-            Controls.Add(listBox_SelectVeterinarios);
-            Controls.Add(textBox_BuscarVeterinarios);
-            Controls.Add(panelBuscar);
+            Controls.Add(label_MailVeterinario);
+            Controls.Add(label_IdVeterinario);
+            Controls.Add(textBox_NombreVeterinario);
+            Controls.Add(checkBox_VeterinarioActivo);
+            Controls.Add(label_NombreVeterinario);
             Controls.Add(panelDeco);
+            Controls.Add(groupBoxAcciones);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FormVeterinarios";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FormVeterinarios";
             FormClosing += FormVeterinarios_FormClosing;
+            groupBoxAcepCan.ResumeLayout(false);
             panelDeco.ResumeLayout(false);
             panelDeco.PerformLayout();
-            groupBoxAcepCan.ResumeLayout(false);
-            panelBuscar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
+            panelBuscarVeterinario.ResumeLayout(false);
+            panelBuscarVeterinario.PerformLayout();
             groupBoxAcciones.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Panel panelDeco;
-        private Button buttonCerrarVeterinarios;
         private GroupBox groupBoxAcepCan;
         private Button buttonAceptar;
         private Button buttonCancelar;
-        private Label label_Nacimiento;
-        private TextBox textBox5;
-        private Label label_Sexo;
-        private TextBox textBox4;
-        private Label label_Raza;
-        private TextBox textBox_Mail;
-        private Label label_Especie;
-        private TextBox textBox_Telefono;
-        private CheckBox checkBox_EstudioActivo;
-        private Label label_NombreEstudio;
-        private Label label_IdEstudio;
-        private TextBox textBox_NombreVeterinario;
-        private TextBox textBox_IdVeterinario;
-        private ListBox listBox_SelectVeterinarios;
-        private TextBox textBox_BuscarVeterinarios;
-        private Panel panelBuscar;
+        private Panel panelDeco;
+        private PictureBox pictureBoxLogo;
+        private Label labelApartado;
+        private Panel panelBuscarVeterinario;
+        private Label labelBuscar;
         private Button buttonBuscar;
-        private Label label_Telefono;
-        private Label label_Mail;
+        private TextBox textBox_BuscarVeterinario;
+        private ListBox listBox_SelectVeterinarios;
+        private TextBox textBox_TelefonoVeterinario;
+        private Label label_TelefonoVeterinario;
+        private TextBox textBox_MailVeterinario;
+        private TextBox textBox_IdVeterinario;
+        private Label label_MailVeterinario;
+        private Label label_IdVeterinario;
+        private TextBox textBox_NombreVeterinario;
         private CheckBox checkBox_VeterinarioActivo;
-        private Button buttonBuscarVeterinario;
+        private Label label_NombreVeterinario;
         private GroupBox groupBoxAcciones;
-        private Button buttonImprimir;
         private Button buttonAgregar;
         private Button buttonModificar;
+        private Button buttonCerrarVeterinarios;
     }
 }
