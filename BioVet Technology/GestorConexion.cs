@@ -60,8 +60,8 @@ namespace BioVet_Technology
             
                 if (parametros != null) // Si se pasaron parámetros, los carga en el comando uno por uno
                 {
-                    foreach (SqliteParameter param in parametros)
-                        comando.Parameters.Add(param);
+                    foreach (SqliteParameter param in parametros) 
+                        comando.Parameters.Add(param); 
                 }
 
                 comando.ExecuteNonQuery(); // Ejecuta la instrucción en la base de datos sin esperar resultados de vuelta (solo afecta filas)

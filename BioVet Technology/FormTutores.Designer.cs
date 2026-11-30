@@ -359,6 +359,8 @@
             // checkBox_TutorActivo
             // 
             checkBox_TutorActivo.AutoSize = true;
+            checkBox_TutorActivo.Checked = true;
+            checkBox_TutorActivo.CheckState = CheckState.Checked;
             checkBox_TutorActivo.Font = new Font("Arial Black", 10F, FontStyle.Bold);
             checkBox_TutorActivo.Location = new Point(215, 385);
             checkBox_TutorActivo.Margin = new Padding(2);

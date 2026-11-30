@@ -45,9 +45,9 @@ namespace BioVet_Technology
 
             List<SqliteParameter> parametros = new List<SqliteParameter>
            {
-                new SqliteParameter("@nombre", obj.Nombre.ToUpper()),
-                new SqliteParameter("@telefono", obj.Telefono),
-                new SqliteParameter("@mail", obj.Mail),
+                new SqliteParameter("@nombre", obj.Nombre.ToUpper().Trim()),
+                new SqliteParameter("@telefono", obj.Telefono.Trim()),
+                new SqliteParameter("@mail", obj.Mail.Trim()),
                 new SqliteParameter("@activo", obj.Activo)
            };
 

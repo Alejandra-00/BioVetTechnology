@@ -107,7 +107,7 @@ namespace BioVet_Technology
             textBox_MailTutor.Clear();
             textBox_NombreTutor.Clear();
             textBox_TelefonoTutor.Clear();
-            checkBox_TutorActivo.Checked = false;
+            checkBox_TutorActivo.Checked = true;
         }
 
         private void EstadoInicial()
@@ -231,7 +231,7 @@ namespace BioVet_Technology
         {
             groupBoxAcepCan.Text = "AGREGAR";
 
-            //Mostrar y activar textbox´s y label´s, menos el id, ya que este se autoincrementa.
+            //Mostrar y activar textbox.
             mostrarCampos();
             activarCampos();
 
