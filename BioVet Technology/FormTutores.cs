@@ -10,22 +10,21 @@ namespace BioVet_Technology
 {
     public partial class FormTutores : Form
     {
-        public FormTutores()
+        public FormTutores(string apartado)
         {
             InitializeComponent();
+
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
+
+            labelApartado.Text = apartado; // o label_Titulo.Text = titulo;
+
+            Ultimo();
         }
 
         private void buttonCerrarTutores_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        public FormTutores(string apartado)
-        {
-            InitializeComponent();
-            labelApartado.Text = apartado; // o label_Titulo.Text = titulo;
         }
 
         private void cargarDatosTutor(Tutores tutor)
@@ -67,23 +66,6 @@ namespace BioVet_Technology
             checkBox_TutorActivo.BringToFront();
         }
 
-        private void ocultarCampos()
-        {
-            label_IdTutor.Visible = false;
-            textBox_IdTutor.Visible = false;
-
-            label_NombreTutor.Visible = false;
-            textBox_NombreTutor.Visible = false;
-
-            label_MailTutor.Visible = false;
-            textBox_MailTutor.Visible = false;
-
-            label_TelefonoTutor.Visible = false;
-            textBox_TelefonoTutor.Visible = false;
-
-            checkBox_TutorActivo.Visible = false;
-        }
-
         private void activarCampos()
         {
             textBox_MailTutor.Enabled = true;
@@ -112,11 +94,8 @@ namespace BioVet_Technology
 
         private void EstadoInicial()
         {
-            // Ocultar, desactivar y limpiar campos.
-            ocultarCampos();
-            desactivarCampos();
-
-            limpiarCampos();
+            // Mostrar ultimo tutor.
+            Ultimo();
 
             //Ocultar, desactivar y limpiar botón de aceptar/cancelar.
             groupBoxAcepCan.Visible = false;
@@ -157,7 +136,19 @@ namespace BioVet_Technology
             }
         }
 
-        private void FormTutores_Activated(object sender, EventArgs e)
+        private void Ultimo()
+        {
+            Tutores tutor = Tutores.UltimoTutor();
+
+            if (tutor != null)
+            {
+                mostrarCampos();
+                desactivarCampos();
+                cargarDatosTutor(tutor);
+            }
+        }
+
+        private void LlenarListBox()
         {
             listBox_SelectTutores.Items.Clear();
 
@@ -182,17 +173,20 @@ namespace BioVet_Technology
                 if (!string.IsNullOrWhiteSpace(textBox_IdTutor.Text))
                 {
                     mostrarCampos(); // Vuelve a traer los campos adelante del panel
+                    groupBoxAcciones.Visible = true;
+                    groupBoxAcciones.BringToFront();
                 }
             }
             else
             {
                 panelBuscar.BringToFront();
                 listBox_SelectTutores.Visible = true;
+
                 listBox_SelectTutores.BringToFront();
                 listBox_SelectTutores.SelectedIndex = Tutores.Buscar(texto);
             }
         }
-        
+
         private void textBox_BuscarTutor_KeyDown(object sender, KeyEventArgs e)
         {
             // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
@@ -201,7 +195,7 @@ namespace BioVet_Technology
                 e.SuppressKeyPress = true;
 
                 // Completa el correo en la barra de búsqueda
-                textBox_BuscarTutor.Text = tutorSeleccionado.Mail;
+                textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;
                 textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0);
 
                 // Oculta la lista y muestra los datos del tutor directamente
@@ -209,6 +203,9 @@ namespace BioVet_Technology
                 mostrarCampos();
                 desactivarCampos();
                 cargarDatosTutor(tutorSeleccionado);
+
+                groupBoxAcciones.Visible = true;
+                groupBoxAcciones.BringToFront();
             }
             // Pregunta si la tecla fue una de las flechas para subir o bajar y si hay items en el listbox.
             else if ((e.KeyCode == Keys.Down || e.KeyCode == Keys.Up) && listBox_SelectTutores.Items.Count > 0)
@@ -223,6 +220,25 @@ namespace BioVet_Technology
                 {
                     listBox_SelectTutores.SelectedIndex = nuevoIndice;
                 }
+            }
+        }
+
+        private void listBox_SelectTutores_Click(object sender, EventArgs e)
+        {
+            if (listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
+            {
+                // Completa el correo en la barra de búsqueda
+                textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;
+                textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0);
+
+                // Oculta la lista y muestra los datos del tutor directamente
+                listBox_SelectTutores.Visible = false;
+                mostrarCampos();
+                desactivarCampos();
+                cargarDatosTutor(tutorSeleccionado);
+
+                groupBoxAcciones.Visible = true;
+                groupBoxAcciones.BringToFront();
             }
         }
 
@@ -382,10 +398,18 @@ namespace BioVet_Technology
 
         private void textBox_TelefonoTutor_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar)) 
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
             {
                 e.Handled = true; // Evita que se ingrese un carácter no numérico
             }
+        }
+
+        private void FormTutores_Load(object sender, EventArgs e)
+        {
+            LlenarListBox();
+
+            //Suscribirnos al evento que actualiza el diccionario y al invocar el evento refresca el listbox.
+            Tutores.EdiccionarioActualizado += LlenarListBox;
         }
     }
 }

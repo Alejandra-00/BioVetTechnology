@@ -42,5 +42,10 @@ namespace BioVet_Technology
                 }
             }
         }
+
+        private void dateTimePicker_Paciente_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

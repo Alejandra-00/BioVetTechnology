@@ -16,9 +16,10 @@ namespace BioVet_Technology
 
         public override string ToString()
         {
-            return $"{Mail}"; // Formato que se muestra en el ListBox
+            return $"{Nombre}"; // Formato que se muestra en el ListBox
         }
 
+        // Si esto se trabaja con una cantidad extensa de registros puede traer problemas de rendimiento.
         private static Dictionary<int, Tutores> diccionario;
         public static Dictionary<int, Tutores> Diccionario
         {
@@ -32,6 +33,11 @@ namespace BioVet_Technology
             }
         }
 
+        public static Tutores UltimoTutor()
+        {
+            return ObtenerUltimo();
+        }
+
         public static int Buscar(string texto)
         {
             int indice = 0;
@@ -39,12 +45,12 @@ namespace BioVet_Technology
 
             foreach (Tutores tutor in Diccionario.Values)
             {
-                if (tutor.Mail.StartsWith(texto, StringComparison.OrdinalIgnoreCase))
+                if (tutor.Nombre.StartsWith(texto, StringComparison.OrdinalIgnoreCase))
                 {
                     return indice; // Devuelve la posición exacta apenas encuentra uno que empiece igual
                 }
 
-                if (coincidencia == 0 && tutor.Mail.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (coincidencia == 0 && tutor.Nombre.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     coincidencia = indice; // Guarda el primero que lo contenga por si ninguno empieza igual
                 }

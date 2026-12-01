@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -8,7 +9,10 @@ namespace BioVet_Technology
 {
     public partial class Tutores
     {
-        private static string Cadena = ConfigurationManager.ConnectionStrings["cadena"].ConnectionString; 
+        public delegate void DDiccionarioActualizado();
+
+        public static event DDiccionarioActualizado EdiccionarioActualizado;
+
         private static void LlenarDiccionario()
         {
             if (diccionario == null)
@@ -29,6 +33,11 @@ namespace BioVet_Technology
 
                 diccionario.Add(helper.id, helper);
             }
+
+            if(EdiccionarioActualizado != null)
+            {
+                EdiccionarioActualizado.Invoke();
+            }
         }
 
         private static DataTable TraerTodos()
@@ -37,6 +46,28 @@ namespace BioVet_Technology
             string consulta = "SELECT * FROM Tutor ORDER BY mail ASC";
 
             return GestorConexion.ConsultarBD(consulta, null);
+        }
+
+        private static Tutores ObtenerUltimo()
+        {
+            string consulta = "SELECT * FROM Tutor ORDER BY id_tutor DESC LIMIT 1";
+
+            DataTable tabla = GestorConexion.ConsultarBD(consulta, null);
+
+            if (tabla != null && tabla.Rows.Count > 0)
+            {
+                DataRow fila = tabla.Rows[0];
+                Tutores ultimo = new Tutores();
+                ultimo.id = Convert.ToInt32(fila["id_tutor"]);
+                ultimo.Nombre = Convert.ToString(fila["nombre"]);
+                ultimo.Telefono = Convert.ToString(fila["telefono"]);
+                ultimo.Mail = Convert.ToString(fila["mail"]);
+                ultimo.Activo = Convert.ToString(fila["activo"]);
+
+                return ultimo;
+            }
+
+            return null;
         }
 
         public static void Guardar(Tutores obj)
