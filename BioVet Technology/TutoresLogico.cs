@@ -74,9 +74,9 @@ namespace BioVet_Technology
         {
             string consulta = "INSERT INTO Tutor (nombre, telefono, mail, activo) VALUES (@nombre, @telefono, @mail, @activo)";
 
-            List<SqliteParameter> parametros = new List<SqliteParameter>
+            List<SqliteParameter> parametros = new List<SqliteParameter> // creamos una lista de parametros
            {
-                new SqliteParameter("@nombre", obj.Nombre.ToUpper().Trim()),
+                new SqliteParameter("@nombre", obj.Nombre.ToUpper().Trim()), // Convierte el nombre a mayúsculas y elimina espacios al inicio y al final
                 new SqliteParameter("@telefono", obj.Telefono.Trim()),
                 new SqliteParameter("@mail", obj.Mail.Trim()),
                 new SqliteParameter("@activo", obj.Activo)
