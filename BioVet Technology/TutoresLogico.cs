@@ -87,33 +87,27 @@ namespace BioVet_Technology
 
         }
 
-        public static bool Modificar(int idTutor, string nombre, string telefono, string mail, string activo)
+        public static void Modificar(Tutores tutor)
         {
-            // Verifica el id del tutor y que el nombre no este vacio
-            if (idTutor <= 0 || string.IsNullOrWhiteSpace(nombre))
-                return false;
-
-            // Consulta SQL y parametros que evitan inyecciones SQL
+            // Consulta SQL para modificar los datos del tutor
             string consulta = @"UPDATE Tutor SET nombre = @nombre, telefono = @telefono, mail = @mail, activo = @activo
             WHERE id_tutor = @id_tutor";
 
-            // Crea una lista de parametros que seenvian junto con la consulta SQL
-            List<SqliteParameter> parametros = new List<SqliteParameter>
+                    // Crea una lista de parámetros utilizando las propiedades del objeto Tutores
+                    List<SqliteParameter> parametros = new List<SqliteParameter>
             {
-                new SqliteParameter("@id_tutor", idTutor),
-                new SqliteParameter("@nombre", nombre.Trim().ToUpper()),
-                new SqliteParameter("@telefono", telefono.Trim()),
-                new SqliteParameter("@mail", mail.Trim()),
-                new SqliteParameter("@activo", activo)
+                new SqliteParameter("@id_tutor", tutor.Id),
+                new SqliteParameter("@nombre", tutor.Nombre.Trim().ToUpper()),
+                new SqliteParameter("@telefono", tutor.Telefono.Trim()),
+                new SqliteParameter("@mail", tutor.Mail.Trim()),
+                new SqliteParameter("@activo", tutor.Activo)
             };
 
             // Ejecuta la consulta SQL
             GestorConexion.AlterarBD(consulta, parametros);
 
-            // Actualiza el diccionario
+            // Actualiza el diccionario de tutores
             LlenarDiccionario();
-
-            return true;
         }
     }
 }

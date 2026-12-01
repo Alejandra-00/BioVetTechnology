@@ -326,15 +326,15 @@ namespace BioVet_Technology
                 if (camposVacios())
                 {
                     int idTutor = int.Parse(textBox_IdTutor.Text);
-                    string nombre = textBox_NombreTutor.Text;
-                    string telefono = textBox_TelefonoTutor.Text;
-                    string mail = textBox_MailTutor.Text;
-                    string activo = checkBox_TutorActivo.Checked ? "1" : "0";
+                    Tutores objeto = Tutores.Diccionario[idTutor];
 
-                    if (Tutores.Modificar(idTutor, nombre, telefono, mail, activo))
-                    {
-                        EstadoInicial();
-                    }
+                    objeto.Nombre = textBox_NombreTutor.Text;
+                    objeto.Telefono = textBox_TelefonoTutor.Text;
+                    objeto.Mail = textBox_MailTutor.Text;
+                    objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0";
+
+                    Tutores.Modificar(objeto);
+                    EstadoInicial();
                 }
             }
         }
