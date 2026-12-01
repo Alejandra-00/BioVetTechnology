@@ -72,6 +72,7 @@
             textBox_RazaPaciente.BackColor = Color.White;
             textBox_RazaPaciente.BorderStyle = BorderStyle.FixedSingle;
             textBox_RazaPaciente.CharacterCasing = CharacterCasing.Upper;
+            textBox_RazaPaciente.Enabled = false;
             textBox_RazaPaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_RazaPaciente.ForeColor = Color.Black;
             textBox_RazaPaciente.Location = new Point(829, 486);
@@ -81,7 +82,6 @@
             textBox_RazaPaciente.Name = "textBox_RazaPaciente";
             textBox_RazaPaciente.Size = new Size(270, 50);
             textBox_RazaPaciente.TabIndex = 85;
-            textBox_RazaPaciente.Visible = false;
             // 
             // label_RazaPaciente
             // 
@@ -92,13 +92,13 @@
             label_RazaPaciente.Size = new Size(98, 42);
             label_RazaPaciente.TabIndex = 86;
             label_RazaPaciente.Text = "Raza";
-            label_RazaPaciente.Visible = false;
             // 
             // textBox_EspeciePaciente
             // 
             textBox_EspeciePaciente.BackColor = Color.White;
             textBox_EspeciePaciente.BorderStyle = BorderStyle.FixedSingle;
             textBox_EspeciePaciente.CharacterCasing = CharacterCasing.Upper;
+            textBox_EspeciePaciente.Enabled = false;
             textBox_EspeciePaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_EspeciePaciente.ForeColor = Color.Black;
             textBox_EspeciePaciente.Location = new Point(526, 490);
@@ -107,13 +107,13 @@
             textBox_EspeciePaciente.Name = "textBox_EspeciePaciente";
             textBox_EspeciePaciente.Size = new Size(281, 50);
             textBox_EspeciePaciente.TabIndex = 87;
-            textBox_EspeciePaciente.Visible = false;
             // 
             // textBox_IdPaciente
             // 
             textBox_IdPaciente.BackColor = Color.White;
             textBox_IdPaciente.BorderStyle = BorderStyle.FixedSingle;
             textBox_IdPaciente.CharacterCasing = CharacterCasing.Upper;
+            textBox_IdPaciente.Enabled = false;
             textBox_IdPaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_IdPaciente.ForeColor = Color.Black;
             textBox_IdPaciente.Location = new Point(281, 295);
@@ -121,7 +121,6 @@
             textBox_IdPaciente.Name = "textBox_IdPaciente";
             textBox_IdPaciente.Size = new Size(220, 50);
             textBox_IdPaciente.TabIndex = 80;
-            textBox_IdPaciente.Visible = false;
             // 
             // label_EspeciePaciente
             // 
@@ -132,7 +131,6 @@
             label_EspeciePaciente.Size = new Size(148, 42);
             label_EspeciePaciente.TabIndex = 88;
             label_EspeciePaciente.Text = "Especie";
-            label_EspeciePaciente.Visible = false;
             // 
             // label_IdPaciente
             // 
@@ -145,13 +143,13 @@
             label_IdPaciente.Size = new Size(53, 42);
             label_IdPaciente.TabIndex = 82;
             label_IdPaciente.Text = "ID";
-            label_IdPaciente.Visible = false;
             // 
             // textBox_NombrePaciente
             // 
             textBox_NombrePaciente.BackColor = Color.White;
             textBox_NombrePaciente.BorderStyle = BorderStyle.FixedSingle;
             textBox_NombrePaciente.CharacterCasing = CharacterCasing.Upper;
+            textBox_NombrePaciente.Enabled = false;
             textBox_NombrePaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_NombrePaciente.ForeColor = Color.Black;
             textBox_NombrePaciente.Location = new Point(281, 393);
@@ -159,11 +157,11 @@
             textBox_NombrePaciente.Name = "textBox_NombrePaciente";
             textBox_NombrePaciente.Size = new Size(440, 50);
             textBox_NombrePaciente.TabIndex = 81;
-            textBox_NombrePaciente.Visible = false;
             // 
             // checkBox_PacienteActivo
             // 
             checkBox_PacienteActivo.AutoSize = true;
+            checkBox_PacienteActivo.Enabled = false;
             checkBox_PacienteActivo.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             checkBox_PacienteActivo.Location = new Point(651, 542);
             checkBox_PacienteActivo.Name = "checkBox_PacienteActivo";
@@ -171,7 +169,6 @@
             checkBox_PacienteActivo.TabIndex = 84;
             checkBox_PacienteActivo.Text = "Activo";
             checkBox_PacienteActivo.UseVisualStyleBackColor = true;
-            checkBox_PacienteActivo.Visible = false;
             // 
             // label_NombrePaciente
             // 
@@ -182,7 +179,6 @@
             label_NombrePaciente.Size = new Size(146, 42);
             label_NombrePaciente.TabIndex = 83;
             label_NombrePaciente.Text = "Nombre";
-            label_NombrePaciente.Visible = false;
             // 
             // label_SexoPaciente
             // 
@@ -193,7 +189,6 @@
             label_SexoPaciente.Size = new Size(98, 42);
             label_SexoPaciente.TabIndex = 89;
             label_SexoPaciente.Text = "Sexo";
-            label_SexoPaciente.Visible = false;
             // 
             // label_NacimientoPaciente
             // 
@@ -204,13 +199,13 @@
             label_NacimientoPaciente.Size = new Size(359, 42);
             label_NacimientoPaciente.TabIndex = 90;
             label_NacimientoPaciente.Text = "Fecha de nacimiento";
-            label_NacimientoPaciente.Visible = false;
             // 
             // textBox_SexoPaciente
             // 
             textBox_SexoPaciente.BackColor = Color.White;
             textBox_SexoPaciente.BorderStyle = BorderStyle.FixedSingle;
             textBox_SexoPaciente.CharacterCasing = CharacterCasing.Upper;
+            textBox_SexoPaciente.Enabled = false;
             textBox_SexoPaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_SexoPaciente.ForeColor = Color.Black;
             textBox_SexoPaciente.Location = new Point(286, 490);
@@ -220,10 +215,10 @@
             textBox_SexoPaciente.Name = "textBox_SexoPaciente";
             textBox_SexoPaciente.Size = new Size(220, 50);
             textBox_SexoPaciente.TabIndex = 91;
-            textBox_SexoPaciente.Visible = false;
             // 
             // dateTimePicker_Paciente
             // 
+            dateTimePicker_Paciente.Enabled = false;
             dateTimePicker_Paciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             dateTimePicker_Paciente.Format = DateTimePickerFormat.Short;
             dateTimePicker_Paciente.Location = new Point(286, 587);
@@ -305,10 +300,10 @@
             label_NombreTutor.Size = new Size(105, 42);
             label_NombreTutor.TabIndex = 99;
             label_NombreTutor.Text = "Tutor";
-            label_NombreTutor.Visible = false;
             // 
             // comboBox_SelectTutor
             // 
+            comboBox_SelectTutor.Enabled = false;
             comboBox_SelectTutor.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             comboBox_SelectTutor.FormattingEnabled = true;
             comboBox_SelectTutor.Location = new Point(748, 390);

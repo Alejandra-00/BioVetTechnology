@@ -30,16 +30,31 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormEstudio));
             panelDeco = new Panel();
+            pictureBoxLogo = new PictureBox();
+            labelApartado = new Label();
             buttonCerrarEstudio = new Button();
             panelBuscar = new Panel();
             comboBoxSelectEstudio = new ComboBox();
             tabPageModificar = new TabPage();
+            buttonMod_Aceptar = new Button();
+            buttonMod_Cancelar = new Button();
+            checkBoxMod_AnalitoActivo = new CheckBox();
+            labelMod_Medidas = new Label();
             checkBox_ModificarAnalito = new CheckBox();
+            textBoxMod_Medidas = new TextBox();
             groupBox2 = new GroupBox();
             button1 = new Button();
             button2 = new Button();
+            textBoxMod_Referencias = new TextBox();
+            textBoxMod_IdAnalito = new TextBox();
+            labelMod_IdAnalito = new Label();
+            textBoxMod_Nombre = new TextBox();
+            labelMod_Nombre = new Label();
+            labelMod_Referencias = new Label();
             tabPage_AgregarAnalitos = new TabPage();
+            buttonAgr_Aceptar = new Button();
             checkBoxAgr_AnalitoActivo = new CheckBox();
+            buttonAgr_Cancelar = new Button();
             groupBox1 = new GroupBox();
             buttonAceptar = new Button();
             buttonCancelar = new Button();
@@ -50,18 +65,19 @@
             labelAgr_Referencias = new Label();
             labelAgr_NombreAnalito = new Label();
             tabPage_Analitos = new TabPage();
-            dataGridView_VerAnalitos = new DataGridView();
+            checkBox_AnalitoActivo = new CheckBox();
+            label_Medidas = new Label();
             checkBox_VerAnalitos = new CheckBox();
             button_ModificarAnalito = new Button();
+            textBox_Medidas = new TextBox();
             textBox_Referencias = new TextBox();
             textBox_IdAnalito = new TextBox();
             textBox_NombreAnalito = new TextBox();
             label_Referencias = new Label();
             label_NombreAnalito = new Label();
             label_IdAnalito = new Label();
+            dataGridView_VerAnalitos = new DataGridView();
             tabControlEstudio = new TabControl();
-            pictureBoxLogo = new PictureBox();
-            labelApartado = new Label();
             textBox_BuscarEstudio = new TextBox();
             panel1 = new Panel();
             labelBuscar = new Label();
@@ -71,30 +87,15 @@
             checkBox_EstudioActivo = new CheckBox();
             label_IdEstudio = new Label();
             textBox_NombreEstudio = new TextBox();
-            textBox_Medidas = new TextBox();
-            label_Medidas = new Label();
             groupBoxAcciones = new GroupBox();
             buttonImprimir = new Button();
             buttonAgregar = new Button();
             buttonModificar = new Button();
-            buttonAgr_Aceptar = new Button();
-            buttonAgr_Cancelar = new Button();
             groupBoxAcepCan = new GroupBox();
             button_Aceptar = new Button();
             button_Cancelar = new Button();
-            labelMod_Medidas = new Label();
-            textBoxMod_Medidas = new TextBox();
-            textBoxMod_Referencias = new TextBox();
-            textBoxMod_IdAnalito = new TextBox();
-            textBoxMod_Nombre = new TextBox();
-            labelMod_Referencias = new Label();
-            labelMod_Nombre = new Label();
-            labelMod_IdAnalito = new Label();
-            checkBoxMod_AnalitoActivo = new CheckBox();
-            checkBox_AnalitoActivo = new CheckBox();
-            buttonMod_Aceptar = new Button();
-            buttonMod_Cancelar = new Button();
             panelDeco.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
             panelBuscar.SuspendLayout();
             tabPageModificar.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -103,7 +104,6 @@
             tabPage_Analitos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView_VerAnalitos).BeginInit();
             tabControlEstudio.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
             panel1.SuspendLayout();
             groupBoxAcciones.SuspendLayout();
             groupBoxAcepCan.SuspendLayout();
@@ -120,6 +120,27 @@
             panelDeco.Name = "panelDeco";
             panelDeco.Size = new Size(1278, 78);
             panelDeco.TabIndex = 12;
+            // 
+            // pictureBoxLogo
+            // 
+            pictureBoxLogo.Image = Properties.Resources.DESKNOVA__1_;
+            pictureBoxLogo.Location = new Point(3, 3);
+            pictureBoxLogo.Name = "pictureBoxLogo";
+            pictureBoxLogo.Size = new Size(81, 72);
+            pictureBoxLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBoxLogo.TabIndex = 75;
+            pictureBoxLogo.TabStop = false;
+            // 
+            // labelApartado
+            // 
+            labelApartado.AutoSize = true;
+            labelApartado.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            labelApartado.ForeColor = Color.White;
+            labelApartado.Location = new Point(91, 20);
+            labelApartado.Name = "labelApartado";
+            labelApartado.Size = new Size(169, 42);
+            labelApartado.TabIndex = 74;
+            labelApartado.Text = "Apartado";
             // 
             // buttonCerrarEstudio
             // 
@@ -176,6 +197,57 @@
             tabPageModificar.TabIndex = 2;
             tabPageModificar.Text = "Modificar Analito";
             // 
+            // buttonMod_Aceptar
+            // 
+            buttonMod_Aceptar.BackColor = Color.MidnightBlue;
+            buttonMod_Aceptar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            buttonMod_Aceptar.ForeColor = Color.White;
+            buttonMod_Aceptar.Location = new Point(249, 245);
+            buttonMod_Aceptar.Name = "buttonMod_Aceptar";
+            buttonMod_Aceptar.Size = new Size(242, 58);
+            buttonMod_Aceptar.TabIndex = 124;
+            buttonMod_Aceptar.Text = "ACEPTAR";
+            buttonMod_Aceptar.UseVisualStyleBackColor = false;
+            // 
+            // buttonMod_Cancelar
+            // 
+            buttonMod_Cancelar.BackColor = Color.MidnightBlue;
+            buttonMod_Cancelar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            buttonMod_Cancelar.ForeColor = Color.White;
+            buttonMod_Cancelar.Location = new Point(497, 245);
+            buttonMod_Cancelar.Name = "buttonMod_Cancelar";
+            buttonMod_Cancelar.Size = new Size(236, 58);
+            buttonMod_Cancelar.TabIndex = 125;
+            buttonMod_Cancelar.Text = "CANCELAR";
+            buttonMod_Cancelar.UseVisualStyleBackColor = false;
+            // 
+            // checkBoxMod_AnalitoActivo
+            // 
+            checkBoxMod_AnalitoActivo.AutoSize = true;
+            checkBoxMod_AnalitoActivo.Checked = true;
+            checkBoxMod_AnalitoActivo.CheckState = CheckState.Checked;
+            checkBoxMod_AnalitoActivo.ForeColor = Color.White;
+            checkBoxMod_AnalitoActivo.Location = new Point(45, 245);
+            checkBoxMod_AnalitoActivo.Name = "checkBoxMod_AnalitoActivo";
+            checkBoxMod_AnalitoActivo.Size = new Size(153, 46);
+            checkBoxMod_AnalitoActivo.TabIndex = 124;
+            checkBoxMod_AnalitoActivo.Text = "Activo";
+            checkBoxMod_AnalitoActivo.UseVisualStyleBackColor = true;
+            // 
+            // labelMod_Medidas
+            // 
+            labelMod_Medidas.AutoSize = true;
+            labelMod_Medidas.BackColor = Color.Transparent;
+            labelMod_Medidas.Enabled = false;
+            labelMod_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            labelMod_Medidas.ForeColor = Color.White;
+            labelMod_Medidas.Location = new Point(399, 125);
+            labelMod_Medidas.Name = "labelMod_Medidas";
+            labelMod_Medidas.Size = new Size(154, 42);
+            labelMod_Medidas.TabIndex = 131;
+            labelMod_Medidas.Text = "Medidas";
+            labelMod_Medidas.Visible = false;
+            // 
             // checkBox_ModificarAnalito
             // 
             checkBox_ModificarAnalito.AutoSize = true;
@@ -186,6 +258,18 @@
             checkBox_ModificarAnalito.TabIndex = 44;
             checkBox_ModificarAnalito.Text = "Activo";
             checkBox_ModificarAnalito.UseVisualStyleBackColor = true;
+            // 
+            // textBoxMod_Medidas
+            // 
+            textBoxMod_Medidas.BorderStyle = BorderStyle.FixedSingle;
+            textBoxMod_Medidas.Enabled = false;
+            textBoxMod_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            textBoxMod_Medidas.Location = new Point(399, 170);
+            textBoxMod_Medidas.Multiline = true;
+            textBoxMod_Medidas.Name = "textBoxMod_Medidas";
+            textBoxMod_Medidas.Size = new Size(379, 57);
+            textBoxMod_Medidas.TabIndex = 130;
+            textBoxMod_Medidas.Visible = false;
             // 
             // groupBox2
             // 
@@ -223,6 +307,84 @@
             button2.Text = "CANCELAR";
             button2.UseVisualStyleBackColor = false;
             // 
+            // textBoxMod_Referencias
+            // 
+            textBoxMod_Referencias.BorderStyle = BorderStyle.FixedSingle;
+            textBoxMod_Referencias.Enabled = false;
+            textBoxMod_Referencias.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            textBoxMod_Referencias.Location = new Point(240, 65);
+            textBoxMod_Referencias.Multiline = true;
+            textBoxMod_Referencias.Name = "textBoxMod_Referencias";
+            textBoxMod_Referencias.Size = new Size(538, 57);
+            textBoxMod_Referencias.TabIndex = 128;
+            textBoxMod_Referencias.Visible = false;
+            // 
+            // textBoxMod_IdAnalito
+            // 
+            textBoxMod_IdAnalito.BorderStyle = BorderStyle.FixedSingle;
+            textBoxMod_IdAnalito.Enabled = false;
+            textBoxMod_IdAnalito.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            textBoxMod_IdAnalito.Location = new Point(45, 65);
+            textBoxMod_IdAnalito.Multiline = true;
+            textBoxMod_IdAnalito.Name = "textBoxMod_IdAnalito";
+            textBoxMod_IdAnalito.Size = new Size(178, 58);
+            textBoxMod_IdAnalito.TabIndex = 124;
+            textBoxMod_IdAnalito.Visible = false;
+            // 
+            // labelMod_IdAnalito
+            // 
+            labelMod_IdAnalito.AutoSize = true;
+            labelMod_IdAnalito.BackColor = Color.Transparent;
+            labelMod_IdAnalito.Enabled = false;
+            labelMod_IdAnalito.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            labelMod_IdAnalito.ForeColor = Color.White;
+            labelMod_IdAnalito.Location = new Point(45, 20);
+            labelMod_IdAnalito.Name = "labelMod_IdAnalito";
+            labelMod_IdAnalito.Size = new Size(53, 42);
+            labelMod_IdAnalito.TabIndex = 126;
+            labelMod_IdAnalito.Text = "ID";
+            labelMod_IdAnalito.Visible = false;
+            // 
+            // textBoxMod_Nombre
+            // 
+            textBoxMod_Nombre.BorderStyle = BorderStyle.FixedSingle;
+            textBoxMod_Nombre.Enabled = false;
+            textBoxMod_Nombre.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            textBoxMod_Nombre.Location = new Point(45, 171);
+            textBoxMod_Nombre.Multiline = true;
+            textBoxMod_Nombre.Name = "textBoxMod_Nombre";
+            textBoxMod_Nombre.Size = new Size(334, 57);
+            textBoxMod_Nombre.TabIndex = 125;
+            textBoxMod_Nombre.Visible = false;
+            // 
+            // labelMod_Nombre
+            // 
+            labelMod_Nombre.AutoSize = true;
+            labelMod_Nombre.BackColor = Color.Transparent;
+            labelMod_Nombre.Enabled = false;
+            labelMod_Nombre.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            labelMod_Nombre.ForeColor = Color.White;
+            labelMod_Nombre.Location = new Point(45, 126);
+            labelMod_Nombre.Name = "labelMod_Nombre";
+            labelMod_Nombre.Size = new Size(146, 42);
+            labelMod_Nombre.TabIndex = 127;
+            labelMod_Nombre.Text = "Nombre";
+            labelMod_Nombre.Visible = false;
+            // 
+            // labelMod_Referencias
+            // 
+            labelMod_Referencias.AutoSize = true;
+            labelMod_Referencias.BackColor = Color.Transparent;
+            labelMod_Referencias.Enabled = false;
+            labelMod_Referencias.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            labelMod_Referencias.ForeColor = Color.White;
+            labelMod_Referencias.Location = new Point(240, 20);
+            labelMod_Referencias.Name = "labelMod_Referencias";
+            labelMod_Referencias.Size = new Size(212, 42);
+            labelMod_Referencias.TabIndex = 129;
+            labelMod_Referencias.Text = "Referencias";
+            labelMod_Referencias.Visible = false;
+            // 
             // tabPage_AgregarAnalitos
             // 
             tabPage_AgregarAnalitos.BackColor = Color.MidnightBlue;
@@ -243,6 +405,18 @@
             tabPage_AgregarAnalitos.TabIndex = 1;
             tabPage_AgregarAnalitos.Text = "Agregar Analitos";
             // 
+            // buttonAgr_Aceptar
+            // 
+            buttonAgr_Aceptar.BackColor = Color.MidnightBlue;
+            buttonAgr_Aceptar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            buttonAgr_Aceptar.ForeColor = Color.White;
+            buttonAgr_Aceptar.Location = new Point(55, 272);
+            buttonAgr_Aceptar.Name = "buttonAgr_Aceptar";
+            buttonAgr_Aceptar.Size = new Size(242, 58);
+            buttonAgr_Aceptar.TabIndex = 18;
+            buttonAgr_Aceptar.Text = "ACEPTAR";
+            buttonAgr_Aceptar.UseVisualStyleBackColor = false;
+            // 
             // checkBoxAgr_AnalitoActivo
             // 
             checkBoxAgr_AnalitoActivo.AutoSize = true;
@@ -255,6 +429,18 @@
             checkBoxAgr_AnalitoActivo.TabIndex = 35;
             checkBoxAgr_AnalitoActivo.Text = "Activo";
             checkBoxAgr_AnalitoActivo.UseVisualStyleBackColor = true;
+            // 
+            // buttonAgr_Cancelar
+            // 
+            buttonAgr_Cancelar.BackColor = Color.MidnightBlue;
+            buttonAgr_Cancelar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            buttonAgr_Cancelar.ForeColor = Color.White;
+            buttonAgr_Cancelar.Location = new Point(303, 272);
+            buttonAgr_Cancelar.Name = "buttonAgr_Cancelar";
+            buttonAgr_Cancelar.Size = new Size(236, 58);
+            buttonAgr_Cancelar.TabIndex = 19;
+            buttonAgr_Cancelar.Text = "CANCELAR";
+            buttonAgr_Cancelar.UseVisualStyleBackColor = false;
             // 
             // groupBox1
             // 
@@ -362,9 +548,10 @@
             // tabPage_Analitos
             // 
             tabPage_Analitos.BackColor = Color.MidnightBlue;
+            tabPage_Analitos.Controls.Add(checkBox_VerAnalitos);
+            tabPage_Analitos.Controls.Add(dataGridView_VerAnalitos);
             tabPage_Analitos.Controls.Add(checkBox_AnalitoActivo);
             tabPage_Analitos.Controls.Add(label_Medidas);
-            tabPage_Analitos.Controls.Add(checkBox_VerAnalitos);
             tabPage_Analitos.Controls.Add(button_ModificarAnalito);
             tabPage_Analitos.Controls.Add(textBox_Medidas);
             tabPage_Analitos.Controls.Add(textBox_Referencias);
@@ -373,7 +560,6 @@
             tabPage_Analitos.Controls.Add(label_Referencias);
             tabPage_Analitos.Controls.Add(label_NombreAnalito);
             tabPage_Analitos.Controls.Add(label_IdAnalito);
-            tabPage_Analitos.Controls.Add(dataGridView_VerAnalitos);
             tabPage_Analitos.Location = new Point(8, 55);
             tabPage_Analitos.Name = "tabPage_Analitos";
             tabPage_Analitos.Padding = new Padding(3);
@@ -381,18 +567,32 @@
             tabPage_Analitos.TabIndex = 0;
             tabPage_Analitos.Text = "Analitos";
             // 
-            // dataGridView_VerAnalitos
+            // checkBox_AnalitoActivo
             // 
-            dataGridView_VerAnalitos.AllowUserToAddRows = false;
-            dataGridView_VerAnalitos.AllowUserToDeleteRows = false;
-            dataGridView_VerAnalitos.BackgroundColor = Color.White;
-            dataGridView_VerAnalitos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView_VerAnalitos.Location = new Point(30, 34);
-            dataGridView_VerAnalitos.Name = "dataGridView_VerAnalitos";
-            dataGridView_VerAnalitos.ReadOnly = true;
-            dataGridView_VerAnalitos.RowHeadersWidth = 82;
-            dataGridView_VerAnalitos.Size = new Size(872, 362);
-            dataGridView_VerAnalitos.TabIndex = 0;
+            checkBox_AnalitoActivo.AutoSize = true;
+            checkBox_AnalitoActivo.Checked = true;
+            checkBox_AnalitoActivo.CheckState = CheckState.Checked;
+            checkBox_AnalitoActivo.ForeColor = Color.White;
+            checkBox_AnalitoActivo.Location = new Point(47, 265);
+            checkBox_AnalitoActivo.Name = "checkBox_AnalitoActivo";
+            checkBox_AnalitoActivo.Size = new Size(153, 46);
+            checkBox_AnalitoActivo.TabIndex = 124;
+            checkBox_AnalitoActivo.Text = "Activo";
+            checkBox_AnalitoActivo.UseVisualStyleBackColor = true;
+            // 
+            // label_Medidas
+            // 
+            label_Medidas.AutoSize = true;
+            label_Medidas.BackColor = Color.Transparent;
+            label_Medidas.Enabled = false;
+            label_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            label_Medidas.ForeColor = Color.White;
+            label_Medidas.Location = new Point(401, 156);
+            label_Medidas.Name = "label_Medidas";
+            label_Medidas.Size = new Size(154, 42);
+            label_Medidas.TabIndex = 34;
+            label_Medidas.Text = "Medidas";
+            label_Medidas.Visible = false;
             // 
             // checkBox_VerAnalitos
             // 
@@ -419,6 +619,18 @@
             button_ModificarAnalito.TabIndex = 24;
             button_ModificarAnalito.Text = "MODIFICAR ANALITO";
             button_ModificarAnalito.UseVisualStyleBackColor = false;
+            // 
+            // textBox_Medidas
+            // 
+            textBox_Medidas.BorderStyle = BorderStyle.FixedSingle;
+            textBox_Medidas.Enabled = false;
+            textBox_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
+            textBox_Medidas.Location = new Point(401, 201);
+            textBox_Medidas.Multiline = true;
+            textBox_Medidas.Name = "textBox_Medidas";
+            textBox_Medidas.Size = new Size(379, 57);
+            textBox_Medidas.TabIndex = 32;
+            textBox_Medidas.Visible = false;
             // 
             // textBox_Referencias
             // 
@@ -498,6 +710,19 @@
             label_IdAnalito.Text = "ID";
             label_IdAnalito.Visible = false;
             // 
+            // dataGridView_VerAnalitos
+            // 
+            dataGridView_VerAnalitos.AllowUserToAddRows = false;
+            dataGridView_VerAnalitos.AllowUserToDeleteRows = false;
+            dataGridView_VerAnalitos.BackgroundColor = Color.White;
+            dataGridView_VerAnalitos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView_VerAnalitos.Location = new Point(30, 34);
+            dataGridView_VerAnalitos.Name = "dataGridView_VerAnalitos";
+            dataGridView_VerAnalitos.ReadOnly = true;
+            dataGridView_VerAnalitos.RowHeadersWidth = 82;
+            dataGridView_VerAnalitos.Size = new Size(872, 362);
+            dataGridView_VerAnalitos.TabIndex = 0;
+            // 
             // tabControlEstudio
             // 
             tabControlEstudio.Controls.Add(tabPage_Analitos);
@@ -510,28 +735,6 @@
             tabControlEstudio.SelectedIndex = 0;
             tabControlEstudio.Size = new Size(947, 477);
             tabControlEstudio.TabIndex = 22;
-            tabControlEstudio.Visible = false;
-            // 
-            // pictureBoxLogo
-            // 
-            pictureBoxLogo.Image = Properties.Resources.DESKNOVA__1_;
-            pictureBoxLogo.Location = new Point(3, 3);
-            pictureBoxLogo.Name = "pictureBoxLogo";
-            pictureBoxLogo.Size = new Size(81, 72);
-            pictureBoxLogo.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBoxLogo.TabIndex = 75;
-            pictureBoxLogo.TabStop = false;
-            // 
-            // labelApartado
-            // 
-            labelApartado.AutoSize = true;
-            labelApartado.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            labelApartado.ForeColor = Color.White;
-            labelApartado.Location = new Point(91, 20);
-            labelApartado.Name = "labelApartado";
-            labelApartado.Size = new Size(169, 42);
-            labelApartado.TabIndex = 74;
-            labelApartado.Text = "Apartado";
             // 
             // textBox_BuscarEstudio
             // 
@@ -642,32 +845,6 @@
             textBox_NombreEstudio.Size = new Size(392, 50);
             textBox_NombreEstudio.TabIndex = 93;
             // 
-            // textBox_Medidas
-            // 
-            textBox_Medidas.BorderStyle = BorderStyle.FixedSingle;
-            textBox_Medidas.Enabled = false;
-            textBox_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            textBox_Medidas.Location = new Point(401, 201);
-            textBox_Medidas.Multiline = true;
-            textBox_Medidas.Name = "textBox_Medidas";
-            textBox_Medidas.Size = new Size(379, 57);
-            textBox_Medidas.TabIndex = 32;
-            textBox_Medidas.Visible = false;
-            // 
-            // label_Medidas
-            // 
-            label_Medidas.AutoSize = true;
-            label_Medidas.BackColor = Color.Transparent;
-            label_Medidas.Enabled = false;
-            label_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            label_Medidas.ForeColor = Color.White;
-            label_Medidas.Location = new Point(401, 156);
-            label_Medidas.Name = "label_Medidas";
-            label_Medidas.Size = new Size(154, 42);
-            label_Medidas.TabIndex = 34;
-            label_Medidas.Text = "Medidas";
-            label_Medidas.Visible = false;
-            // 
             // groupBoxAcciones
             // 
             groupBoxAcciones.AutoSize = true;
@@ -716,30 +893,6 @@
             buttonModificar.Text = "MODIFICAR";
             buttonModificar.UseVisualStyleBackColor = false;
             // 
-            // buttonAgr_Aceptar
-            // 
-            buttonAgr_Aceptar.BackColor = Color.MidnightBlue;
-            buttonAgr_Aceptar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            buttonAgr_Aceptar.ForeColor = Color.White;
-            buttonAgr_Aceptar.Location = new Point(55, 272);
-            buttonAgr_Aceptar.Name = "buttonAgr_Aceptar";
-            buttonAgr_Aceptar.Size = new Size(242, 58);
-            buttonAgr_Aceptar.TabIndex = 18;
-            buttonAgr_Aceptar.Text = "ACEPTAR";
-            buttonAgr_Aceptar.UseVisualStyleBackColor = false;
-            // 
-            // buttonAgr_Cancelar
-            // 
-            buttonAgr_Cancelar.BackColor = Color.MidnightBlue;
-            buttonAgr_Cancelar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            buttonAgr_Cancelar.ForeColor = Color.White;
-            buttonAgr_Cancelar.Location = new Point(303, 272);
-            buttonAgr_Cancelar.Name = "buttonAgr_Cancelar";
-            buttonAgr_Cancelar.Size = new Size(236, 58);
-            buttonAgr_Cancelar.TabIndex = 19;
-            buttonAgr_Cancelar.Text = "CANCELAR";
-            buttonAgr_Cancelar.UseVisualStyleBackColor = false;
-            // 
             // groupBoxAcepCan
             // 
             groupBoxAcepCan.AutoSize = true;
@@ -777,160 +930,6 @@
             button_Cancelar.Text = "CANCELAR";
             button_Cancelar.UseVisualStyleBackColor = false;
             // 
-            // labelMod_Medidas
-            // 
-            labelMod_Medidas.AutoSize = true;
-            labelMod_Medidas.BackColor = Color.Transparent;
-            labelMod_Medidas.Enabled = false;
-            labelMod_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            labelMod_Medidas.ForeColor = Color.White;
-            labelMod_Medidas.Location = new Point(399, 125);
-            labelMod_Medidas.Name = "labelMod_Medidas";
-            labelMod_Medidas.Size = new Size(154, 42);
-            labelMod_Medidas.TabIndex = 131;
-            labelMod_Medidas.Text = "Medidas";
-            labelMod_Medidas.Visible = false;
-            // 
-            // textBoxMod_Medidas
-            // 
-            textBoxMod_Medidas.BorderStyle = BorderStyle.FixedSingle;
-            textBoxMod_Medidas.Enabled = false;
-            textBoxMod_Medidas.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            textBoxMod_Medidas.Location = new Point(399, 170);
-            textBoxMod_Medidas.Multiline = true;
-            textBoxMod_Medidas.Name = "textBoxMod_Medidas";
-            textBoxMod_Medidas.Size = new Size(379, 57);
-            textBoxMod_Medidas.TabIndex = 130;
-            textBoxMod_Medidas.Visible = false;
-            // 
-            // textBoxMod_Referencias
-            // 
-            textBoxMod_Referencias.BorderStyle = BorderStyle.FixedSingle;
-            textBoxMod_Referencias.Enabled = false;
-            textBoxMod_Referencias.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            textBoxMod_Referencias.Location = new Point(240, 65);
-            textBoxMod_Referencias.Multiline = true;
-            textBoxMod_Referencias.Name = "textBoxMod_Referencias";
-            textBoxMod_Referencias.Size = new Size(538, 57);
-            textBoxMod_Referencias.TabIndex = 128;
-            textBoxMod_Referencias.Visible = false;
-            // 
-            // textBoxMod_IdAnalito
-            // 
-            textBoxMod_IdAnalito.BorderStyle = BorderStyle.FixedSingle;
-            textBoxMod_IdAnalito.Enabled = false;
-            textBoxMod_IdAnalito.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            textBoxMod_IdAnalito.Location = new Point(45, 65);
-            textBoxMod_IdAnalito.Multiline = true;
-            textBoxMod_IdAnalito.Name = "textBoxMod_IdAnalito";
-            textBoxMod_IdAnalito.Size = new Size(178, 58);
-            textBoxMod_IdAnalito.TabIndex = 124;
-            textBoxMod_IdAnalito.Visible = false;
-            // 
-            // textBoxMod_Nombre
-            // 
-            textBoxMod_Nombre.BorderStyle = BorderStyle.FixedSingle;
-            textBoxMod_Nombre.Enabled = false;
-            textBoxMod_Nombre.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            textBoxMod_Nombre.Location = new Point(45, 171);
-            textBoxMod_Nombre.Multiline = true;
-            textBoxMod_Nombre.Name = "textBoxMod_Nombre";
-            textBoxMod_Nombre.Size = new Size(334, 57);
-            textBoxMod_Nombre.TabIndex = 125;
-            textBoxMod_Nombre.Visible = false;
-            // 
-            // labelMod_Referencias
-            // 
-            labelMod_Referencias.AutoSize = true;
-            labelMod_Referencias.BackColor = Color.Transparent;
-            labelMod_Referencias.Enabled = false;
-            labelMod_Referencias.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            labelMod_Referencias.ForeColor = Color.White;
-            labelMod_Referencias.Location = new Point(240, 20);
-            labelMod_Referencias.Name = "labelMod_Referencias";
-            labelMod_Referencias.Size = new Size(212, 42);
-            labelMod_Referencias.TabIndex = 129;
-            labelMod_Referencias.Text = "Referencias";
-            labelMod_Referencias.Visible = false;
-            // 
-            // labelMod_Nombre
-            // 
-            labelMod_Nombre.AutoSize = true;
-            labelMod_Nombre.BackColor = Color.Transparent;
-            labelMod_Nombre.Enabled = false;
-            labelMod_Nombre.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            labelMod_Nombre.ForeColor = Color.White;
-            labelMod_Nombre.Location = new Point(45, 126);
-            labelMod_Nombre.Name = "labelMod_Nombre";
-            labelMod_Nombre.Size = new Size(146, 42);
-            labelMod_Nombre.TabIndex = 127;
-            labelMod_Nombre.Text = "Nombre";
-            labelMod_Nombre.Visible = false;
-            // 
-            // labelMod_IdAnalito
-            // 
-            labelMod_IdAnalito.AutoSize = true;
-            labelMod_IdAnalito.BackColor = Color.Transparent;
-            labelMod_IdAnalito.Enabled = false;
-            labelMod_IdAnalito.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            labelMod_IdAnalito.ForeColor = Color.White;
-            labelMod_IdAnalito.Location = new Point(45, 20);
-            labelMod_IdAnalito.Name = "labelMod_IdAnalito";
-            labelMod_IdAnalito.Size = new Size(53, 42);
-            labelMod_IdAnalito.TabIndex = 126;
-            labelMod_IdAnalito.Text = "ID";
-            labelMod_IdAnalito.Visible = false;
-            // 
-            // checkBoxMod_AnalitoActivo
-            // 
-            checkBoxMod_AnalitoActivo.AutoSize = true;
-            checkBoxMod_AnalitoActivo.Checked = true;
-            checkBoxMod_AnalitoActivo.CheckState = CheckState.Checked;
-            checkBoxMod_AnalitoActivo.ForeColor = Color.White;
-            checkBoxMod_AnalitoActivo.Location = new Point(45, 245);
-            checkBoxMod_AnalitoActivo.Name = "checkBoxMod_AnalitoActivo";
-            checkBoxMod_AnalitoActivo.Size = new Size(153, 46);
-            checkBoxMod_AnalitoActivo.TabIndex = 124;
-            checkBoxMod_AnalitoActivo.Text = "Activo";
-            checkBoxMod_AnalitoActivo.UseVisualStyleBackColor = true;
-            // 
-            // checkBox_AnalitoActivo
-            // 
-            checkBox_AnalitoActivo.AutoSize = true;
-            checkBox_AnalitoActivo.Checked = true;
-            checkBox_AnalitoActivo.CheckState = CheckState.Checked;
-            checkBox_AnalitoActivo.ForeColor = Color.White;
-            checkBox_AnalitoActivo.Location = new Point(47, 265);
-            checkBox_AnalitoActivo.Name = "checkBox_AnalitoActivo";
-            checkBox_AnalitoActivo.Size = new Size(153, 46);
-            checkBox_AnalitoActivo.TabIndex = 124;
-            checkBox_AnalitoActivo.Text = "Activo";
-            checkBox_AnalitoActivo.UseVisualStyleBackColor = true;
-            // 
-            // buttonMod_Aceptar
-            // 
-            buttonMod_Aceptar.BackColor = Color.MidnightBlue;
-            buttonMod_Aceptar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            buttonMod_Aceptar.ForeColor = Color.White;
-            buttonMod_Aceptar.Location = new Point(249, 245);
-            buttonMod_Aceptar.Name = "buttonMod_Aceptar";
-            buttonMod_Aceptar.Size = new Size(242, 58);
-            buttonMod_Aceptar.TabIndex = 124;
-            buttonMod_Aceptar.Text = "ACEPTAR";
-            buttonMod_Aceptar.UseVisualStyleBackColor = false;
-            // 
-            // buttonMod_Cancelar
-            // 
-            buttonMod_Cancelar.BackColor = Color.MidnightBlue;
-            buttonMod_Cancelar.Font = new Font("Arial Black", 11F, FontStyle.Bold);
-            buttonMod_Cancelar.ForeColor = Color.White;
-            buttonMod_Cancelar.Location = new Point(497, 245);
-            buttonMod_Cancelar.Name = "buttonMod_Cancelar";
-            buttonMod_Cancelar.Size = new Size(236, 58);
-            buttonMod_Cancelar.TabIndex = 125;
-            buttonMod_Cancelar.Text = "CANCELAR";
-            buttonMod_Cancelar.UseVisualStyleBackColor = false;
-            // 
             // FormEstudio
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -956,6 +955,7 @@
             FormClosing += FormEstudio_FormClosing;
             panelDeco.ResumeLayout(false);
             panelDeco.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
             panelBuscar.ResumeLayout(false);
             tabPageModificar.ResumeLayout(false);
             tabPageModificar.PerformLayout();
@@ -967,7 +967,6 @@
             tabPage_Analitos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView_VerAnalitos).EndInit();
             tabControlEstudio.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             groupBoxAcciones.ResumeLayout(false);

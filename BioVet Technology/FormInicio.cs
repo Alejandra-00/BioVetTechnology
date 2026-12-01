@@ -84,12 +84,28 @@ namespace BioVet_Technology
             estudio.ShowDialog(this);
         }
 
+        private void listadoDeEstudiosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormListadoEstudios listEstudios = new FormListadoEstudios(nombreApartado);
+
+            listEstudios.ShowDialog(this);
+        }
+
         private void administrarPacientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string nombreApartado = ((ToolStripMenuItem)sender).Text;
             FormPacientes paciente = new FormPacientes(nombreApartado);
 
             paciente.ShowDialog(this);
+        }
+
+        private void listadoDePacientesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormListadoPacientes listPacientes = new FormListadoPacientes(nombreApartado);
+
+            listPacientes.ShowDialog(this);
         }
 
         private void administrarTutoresToolStripMenuItem_Click(object sender, EventArgs e)
@@ -100,6 +116,14 @@ namespace BioVet_Technology
             tutor.ShowDialog(this);
         }
 
+        private void listadoTutoresToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormListadoTutores listTutores = new FormListadoTutores(nombreApartado);
+
+            listTutores.ShowDialog(this);
+        }
+
         private void administrarVeterinariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string nombreApartado = ((ToolStripMenuItem)sender).Text;
@@ -108,12 +132,28 @@ namespace BioVet_Technology
             veterinario.ShowDialog(this);
         }
 
+        private void listadoDeVeterinaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormListadoVeterinarios listVeterinarios = new FormListadoVeterinarios(nombreApartado);
+
+            listVeterinarios.ShowDialog(this);
+        }
+
         private void administrarInformesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string nombreApartado = ((ToolStripMenuItem)sender).Text;
             FormInformes informe = new FormInformes(nombreApartado);
 
             informe.ShowDialog(this);
+        }
+
+        private void listadoDeInformesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormListadoInformes listInformes = new FormListadoInformes(nombreApartado);
+
+            listInformes.ShowDialog(this);
         }
 
         private void cerrarToolStripMenuItem_Click(object sender, EventArgs e)

@@ -32,17 +32,21 @@
             menuInicio = new MenuStrip();
             cargarEstudioToolStripMenuItem = new ToolStripMenuItem();
             administrarEstudiosToolStripMenuItem = new ToolStripMenuItem();
+            listadoDeEstudiosToolStripMenuItem = new ToolStripMenuItem();
             cargarPacienteToolStripMenuItem = new ToolStripMenuItem();
             administrarPacientesToolStripMenuItem = new ToolStripMenuItem();
+            listadoDePacientesToolStripMenuItem = new ToolStripMenuItem();
             cargarTutorToolStripMenuItem = new ToolStripMenuItem();
             administrarTutoresToolStripMenuItem = new ToolStripMenuItem();
+            listadoTutoresToolStripMenuItem = new ToolStripMenuItem();
             cargarToolStripMenuItem = new ToolStripMenuItem();
             administrarVeterinariosToolStripMenuItem = new ToolStripMenuItem();
+            listadoDeVeterinaToolStripMenuItem = new ToolStripMenuItem();
             informesToolStripMenuItem = new ToolStripMenuItem();
             administrarInformesToolStripMenuItem = new ToolStripMenuItem();
+            listadoDeInformesToolStripMenuItem = new ToolStripMenuItem();
             cerrarToolStripMenuItem = new ToolStripMenuItem();
             pictureLaboratorio = new PictureBox();
-            imprimirTutoresToolStripMenuItem = new ToolStripMenuItem();
             menuInicio.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureLaboratorio).BeginInit();
             SuspendLayout();
@@ -66,7 +70,7 @@
             // cargarEstudioToolStripMenuItem
             // 
             cargarEstudioToolStripMenuItem.BackColor = Color.Transparent;
-            cargarEstudioToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarEstudiosToolStripMenuItem });
+            cargarEstudioToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarEstudiosToolStripMenuItem, listadoDeEstudiosToolStripMenuItem });
             cargarEstudioToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cargarEstudioToolStripMenuItem.ForeColor = Color.White;
             cargarEstudioToolStripMenuItem.Name = "cargarEstudioToolStripMenuItem";
@@ -82,9 +86,16 @@
             administrarEstudiosToolStripMenuItem.Text = "Administrar estudio";
             administrarEstudiosToolStripMenuItem.Click += administrarEstudiosToolStripMenuItem_Click;
             // 
+            // listadoDeEstudiosToolStripMenuItem
+            // 
+            listadoDeEstudiosToolStripMenuItem.Name = "listadoDeEstudiosToolStripMenuItem";
+            listadoDeEstudiosToolStripMenuItem.Size = new Size(572, 54);
+            listadoDeEstudiosToolStripMenuItem.Text = "Listado de estudios";
+            listadoDeEstudiosToolStripMenuItem.Click += listadoDeEstudiosToolStripMenuItem_Click;
+            // 
             // cargarPacienteToolStripMenuItem
             // 
-            cargarPacienteToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarPacientesToolStripMenuItem });
+            cargarPacienteToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarPacientesToolStripMenuItem, listadoDePacientesToolStripMenuItem });
             cargarPacienteToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cargarPacienteToolStripMenuItem.ForeColor = Color.White;
             cargarPacienteToolStripMenuItem.Margin = new Padding(0, 80, 0, 0);
@@ -101,9 +112,16 @@
             administrarPacientesToolStripMenuItem.Text = "Administrar pacientes";
             administrarPacientesToolStripMenuItem.Click += administrarPacientesToolStripMenuItem_Click;
             // 
+            // listadoDePacientesToolStripMenuItem
+            // 
+            listadoDePacientesToolStripMenuItem.Name = "listadoDePacientesToolStripMenuItem";
+            listadoDePacientesToolStripMenuItem.Size = new Size(619, 54);
+            listadoDePacientesToolStripMenuItem.Text = "Listado de pacientes";
+            listadoDePacientesToolStripMenuItem.Click += listadoDePacientesToolStripMenuItem_Click;
+            // 
             // cargarTutorToolStripMenuItem
             // 
-            cargarTutorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarTutoresToolStripMenuItem, imprimirTutoresToolStripMenuItem });
+            cargarTutorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarTutoresToolStripMenuItem, listadoTutoresToolStripMenuItem });
             cargarTutorToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cargarTutorToolStripMenuItem.ForeColor = Color.White;
             cargarTutorToolStripMenuItem.Margin = new Padding(0, 80, 0, 0);
@@ -120,9 +138,16 @@
             administrarTutoresToolStripMenuItem.Text = "Administrar tutores";
             administrarTutoresToolStripMenuItem.Click += administrarTutoresToolStripMenuItem_Click;
             // 
+            // listadoTutoresToolStripMenuItem
+            // 
+            listadoTutoresToolStripMenuItem.Name = "listadoTutoresToolStripMenuItem";
+            listadoTutoresToolStripMenuItem.Size = new Size(568, 54);
+            listadoTutoresToolStripMenuItem.Text = "Listado de tutores";
+            listadoTutoresToolStripMenuItem.Click += listadoTutoresToolStripMenuItem_Click;
+            // 
             // cargarToolStripMenuItem
             // 
-            cargarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarVeterinariosToolStripMenuItem });
+            cargarToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarVeterinariosToolStripMenuItem, listadoDeVeterinaToolStripMenuItem });
             cargarToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cargarToolStripMenuItem.ForeColor = Color.White;
             cargarToolStripMenuItem.Margin = new Padding(0, 80, 0, 0);
@@ -139,9 +164,16 @@
             administrarVeterinariosToolStripMenuItem.Text = "Administrar veterinarios";
             administrarVeterinariosToolStripMenuItem.Click += administrarVeterinariosToolStripMenuItem_Click;
             // 
+            // listadoDeVeterinaToolStripMenuItem
+            // 
+            listadoDeVeterinaToolStripMenuItem.Name = "listadoDeVeterinaToolStripMenuItem";
+            listadoDeVeterinaToolStripMenuItem.Size = new Size(669, 54);
+            listadoDeVeterinaToolStripMenuItem.Text = "Listado de veterinarios";
+            listadoDeVeterinaToolStripMenuItem.Click += listadoDeVeterinaToolStripMenuItem_Click;
+            // 
             // informesToolStripMenuItem
             // 
-            informesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarInformesToolStripMenuItem });
+            informesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { administrarInformesToolStripMenuItem, listadoDeInformesToolStripMenuItem });
             informesToolStripMenuItem.Font = new Font("Verdana", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0);
             informesToolStripMenuItem.ForeColor = Color.White;
             informesToolStripMenuItem.Margin = new Padding(0, 80, 0, 0);
@@ -157,6 +189,13 @@
             administrarInformesToolStripMenuItem.Size = new Size(602, 54);
             administrarInformesToolStripMenuItem.Text = "Administrar informes";
             administrarInformesToolStripMenuItem.Click += administrarInformesToolStripMenuItem_Click;
+            // 
+            // listadoDeInformesToolStripMenuItem
+            // 
+            listadoDeInformesToolStripMenuItem.Name = "listadoDeInformesToolStripMenuItem";
+            listadoDeInformesToolStripMenuItem.Size = new Size(602, 54);
+            listadoDeInformesToolStripMenuItem.Text = "Listado de informes";
+            listadoDeInformesToolStripMenuItem.Click += listadoDeInformesToolStripMenuItem_Click;
             // 
             // cerrarToolStripMenuItem
             // 
@@ -180,12 +219,6 @@
             pictureLaboratorio.SizeMode = PictureBoxSizeMode.Zoom;
             pictureLaboratorio.TabIndex = 2;
             pictureLaboratorio.TabStop = false;
-            // 
-            // imprimirTutoresToolStripMenuItem
-            // 
-            imprimirTutoresToolStripMenuItem.Name = "imprimirTutoresToolStripMenuItem";
-            imprimirTutoresToolStripMenuItem.Size = new Size(568, 54);
-            imprimirTutoresToolStripMenuItem.Text = "Imprimir tutores";
             // 
             // FormInicio
             // 
@@ -226,6 +259,10 @@
         private ToolStripMenuItem administrarInformesToolStripMenuItem;
         private ToolStripMenuItem cerrarToolStripMenuItem;
         private PictureBox pictureLaboratorio;
-        private ToolStripMenuItem imprimirTutoresToolStripMenuItem;
+        private ToolStripMenuItem listadoTutoresToolStripMenuItem;
+        private ToolStripMenuItem listadoDeEstudiosToolStripMenuItem;
+        private ToolStripMenuItem listadoDePacientesToolStripMenuItem;
+        private ToolStripMenuItem listadoDeVeterinaToolStripMenuItem;
+        private ToolStripMenuItem listadoDeInformesToolStripMenuItem;
     }
 }

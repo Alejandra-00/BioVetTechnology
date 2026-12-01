@@ -114,6 +114,7 @@
             // 
             // comboBox_NombreTutor
             // 
+            comboBox_NombreTutor.Enabled = false;
             comboBox_NombreTutor.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             comboBox_NombreTutor.FormattingEnabled = true;
             comboBox_NombreTutor.Location = new Point(317, 376);
@@ -130,10 +131,10 @@
             label_NombreTutor.Size = new Size(105, 42);
             label_NombreTutor.TabIndex = 114;
             label_NombreTutor.Text = "Tutor";
-            label_NombreTutor.Visible = false;
             // 
             // dateTimePicker_Informe
             // 
+            dateTimePicker_Informe.Enabled = false;
             dateTimePicker_Informe.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             dateTimePicker_Informe.Format = DateTimePickerFormat.Short;
             dateTimePicker_Informe.Location = new Point(640, 471);
@@ -150,7 +151,6 @@
             label_NacimientoPaciente.Size = new Size(116, 42);
             label_NacimientoPaciente.TabIndex = 111;
             label_NacimientoPaciente.Text = "Fecha";
-            label_NacimientoPaciente.Visible = false;
             // 
             // Label_NombreVeterinario
             // 
@@ -161,7 +161,6 @@
             Label_NombreVeterinario.Size = new Size(198, 42);
             Label_NombreVeterinario.TabIndex = 110;
             Label_NombreVeterinario.Text = "Veterinario";
-            Label_NombreVeterinario.Visible = false;
             // 
             // label_Estudio
             // 
@@ -172,7 +171,6 @@
             label_Estudio.Size = new Size(159, 42);
             label_Estudio.TabIndex = 109;
             label_Estudio.Text = "Estudios";
-            label_Estudio.Visible = false;
             // 
             // label_IdInforme
             // 
@@ -185,11 +183,11 @@
             label_IdInforme.Size = new Size(53, 42);
             label_IdInforme.TabIndex = 103;
             label_IdInforme.Text = "ID";
-            label_IdInforme.Visible = false;
             // 
             // checkBox_InformeActivo
             // 
             checkBox_InformeActivo.AutoSize = true;
+            checkBox_InformeActivo.Enabled = false;
             checkBox_InformeActivo.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             checkBox_InformeActivo.Location = new Point(932, 470);
             checkBox_InformeActivo.Name = "checkBox_InformeActivo";
@@ -197,7 +195,6 @@
             checkBox_InformeActivo.TabIndex = 105;
             checkBox_InformeActivo.Text = "Activo";
             checkBox_InformeActivo.UseVisualStyleBackColor = true;
-            checkBox_InformeActivo.Visible = false;
             // 
             // label_NombrePaciente
             // 
@@ -208,10 +205,10 @@
             label_NombrePaciente.Size = new Size(162, 42);
             label_NombrePaciente.TabIndex = 104;
             label_NombrePaciente.Text = "Paciente";
-            label_NombrePaciente.Visible = false;
             // 
             // comboBox_NombrePaciente
             // 
+            comboBox_NombrePaciente.Enabled = false;
             comboBox_NombrePaciente.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             comboBox_NombrePaciente.FormattingEnabled = true;
             comboBox_NombrePaciente.Location = new Point(567, 278);
@@ -221,6 +218,7 @@
             // 
             // comboBox_Estudios
             // 
+            comboBox_Estudios.Enabled = false;
             comboBox_Estudios.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             comboBox_Estudios.FormattingEnabled = true;
             comboBox_Estudios.Location = new Point(317, 474);
@@ -230,6 +228,7 @@
             // 
             // comboBox_NombreVeterinario
             // 
+            comboBox_NombreVeterinario.Enabled = false;
             comboBox_NombreVeterinario.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             comboBox_NombreVeterinario.FormattingEnabled = true;
             comboBox_NombreVeterinario.Location = new Point(758, 377);
@@ -370,6 +369,7 @@
             // textBox_IdInforme
             // 
             textBox_IdInforme.BorderStyle = BorderStyle.FixedSingle;
+            textBox_IdInforme.Enabled = false;
             textBox_IdInforme.Location = new Point(317, 278);
             textBox_IdInforme.Multiline = true;
             textBox_IdInforme.Name = "textBox_IdInforme";
