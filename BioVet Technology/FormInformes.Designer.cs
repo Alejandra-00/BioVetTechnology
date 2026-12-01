@@ -140,7 +140,6 @@
             dateTimePicker_Informe.Name = "dateTimePicker_Informe";
             dateTimePicker_Informe.Size = new Size(261, 49);
             dateTimePicker_Informe.TabIndex = 113;
-            dateTimePicker_Informe.ValueChanged += dateTimePicker_Paciente_ValueChanged;
             // 
             // label_NacimientoPaciente
             // 

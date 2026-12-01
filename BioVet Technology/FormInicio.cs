@@ -78,14 +78,16 @@ namespace BioVet_Technology
 
         private void administrarEstudiosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormEstudio estudio = new FormEstudio();
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormEstudio estudio = new FormEstudio(nombreApartado);
 
             estudio.ShowDialog(this);
         }
 
         private void administrarPacientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormPacientes paciente = new FormPacientes();
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormPacientes paciente = new FormPacientes(nombreApartado);
 
             paciente.ShowDialog(this);
         }
@@ -100,14 +102,16 @@ namespace BioVet_Technology
 
         private void administrarVeterinariosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormVeterinarios veterinario = new FormVeterinarios();
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormVeterinarios veterinario = new FormVeterinarios(nombreApartado);
 
             veterinario.ShowDialog(this);
         }
 
         private void administrarInformesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormInformes informe = new FormInformes();
+            string nombreApartado = ((ToolStripMenuItem)sender).Text;
+            FormInformes informe = new FormInformes(nombreApartado);
 
             informe.ShowDialog(this);
         }

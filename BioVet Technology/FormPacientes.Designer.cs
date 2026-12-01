@@ -279,6 +279,7 @@
             buttonCerrarPacientes.TabIndex = 99;
             buttonCerrarPacientes.Text = "X";
             buttonCerrarPacientes.UseVisualStyleBackColor = false;
+            buttonCerrarPacientes.Click += buttonCerrarPacientes_Click_1;
             // 
             // buttonCerrarTutores
             // 

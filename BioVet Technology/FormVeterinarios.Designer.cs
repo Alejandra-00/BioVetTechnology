@@ -86,6 +86,7 @@
             buttonCerrarVeterinarios.TabIndex = 93;
             buttonCerrarVeterinarios.Text = "X";
             buttonCerrarVeterinarios.UseVisualStyleBackColor = false;
+            buttonCerrarVeterinarios.Click += buttonCerrarVeterinarios_Click_1;
             // 
             // pictureBoxLogo
             // 

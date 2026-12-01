@@ -9,11 +9,14 @@ namespace BioVet_Technology
 {
     public partial class FormEstudio : System.Windows.Forms.Form
     {
-        public FormEstudio()
+        public FormEstudio(string apartado)
         {
             InitializeComponent();
+
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
+
+            labelApartado.Text = apartado;
         }
 
         private void FormEstudio_FormClosing(object sender, FormClosingEventArgs e)

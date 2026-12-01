@@ -10,11 +10,14 @@ namespace BioVet_Technology
 {
     public partial class FormInformes : Form
     {
-        public FormInformes()
+        public FormInformes(string apartado)
         {
             InitializeComponent();
+
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
+
+            labelApartado.Text = apartado;
         }
 
         private void buttonCerrarInformes_Click(object sender, EventArgs e)
@@ -41,11 +44,6 @@ namespace BioVet_Technology
                     e.Cancel = true; // Cancela el cierre si elige "No"
                 }
             }
-        }
-
-        private void dateTimePicker_Paciente_ValueChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

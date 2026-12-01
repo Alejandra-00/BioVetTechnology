@@ -10,11 +10,14 @@ namespace BioVet_Technology
 {
     public partial class FormPacientes : System.Windows.Forms.Form
     {
-        public FormPacientes()
+        public FormPacientes(string apartado)
         {
             InitializeComponent();
+
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
+
+            labelApartado.Text = apartado;
         }
 
         private void buttonCerrarPacientes_Click(object sender, EventArgs e)
@@ -41,6 +44,11 @@ namespace BioVet_Technology
                     e.Cancel = true; // Cancela el cierre si elige "No"
                 }
             }
+        }
+
+        private void buttonCerrarPacientes_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

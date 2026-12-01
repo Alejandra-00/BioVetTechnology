@@ -17,7 +17,7 @@ namespace BioVet_Technology
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            labelApartado.Text = apartado; // o label_Titulo.Text = titulo;
+            labelApartado.Text = apartado;
 
             Ultimo();
         }

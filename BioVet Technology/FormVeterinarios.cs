@@ -10,11 +10,14 @@ namespace BioVet_Technology
 {
     public partial class FormVeterinarios : Form
     {
-        public FormVeterinarios()
+        public FormVeterinarios(string apartado)
         {
             InitializeComponent();
+
             // Centra esta ventana tomando como referencia el formulario que la invocó
             this.StartPosition = FormStartPosition.CenterScreen;
+
+            labelApartado.Text = apartado;
         }
 
         private void buttonCerrarVeterinarios_Click(object sender, EventArgs e)
@@ -41,6 +44,11 @@ namespace BioVet_Technology
                     e.Cancel = true; // Cancela el cierre si elige "No"
                 }
             }
+        }
+
+        private void buttonCerrarVeterinarios_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
