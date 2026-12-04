@@ -20,18 +20,18 @@ namespace BioVet_Technology
 
             diccionario.Clear();
 
-            DataTable res = TraerTodos();
+            DataTable respuesta = TraerTodos();
 
-            foreach(DataRow fila in res.Rows)
+            foreach(DataRow fila in respuesta.Rows)
             {
-                Tutores helper = new Tutores();
-                helper.id = Convert.ToInt32(fila["id_tutor"].ToString());
-                helper.Nombre = Convert.ToString(fila["nombre"]);
-                helper.Telefono = Convert.ToString(fila["telefono"]);
-                helper.Mail = Convert.ToString(fila["mail"]);
-                helper.Activo = Convert.ToString(fila["activo"]);
+                Tutores tutor = new Tutores();
+                tutor.id = Convert.ToInt32(fila["id_tutor"].ToString());
+                tutor.Nombre = Convert.ToString(fila["nombre"]);
+                tutor.Telefono = Convert.ToString(fila["telefono"]);
+                tutor.Mail = Convert.ToString(fila["mail"]);
+                tutor.Activo = Convert.ToString(fila["activo"]);
 
-                diccionario.Add(helper.id, helper);
+                diccionario.Add(tutor.id, tutor);
             }
 
             if(EdiccionarioActualizado != null)

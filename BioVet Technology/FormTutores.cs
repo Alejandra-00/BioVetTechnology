@@ -192,7 +192,7 @@ namespace BioVet_Technology
             // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
             if (e.KeyCode == Keys.Enter && listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
             {
-                e.SuppressKeyPress = true;
+                e.SuppressKeyPress = true; 
 
                 // Completa el correo en la barra de búsqueda
                 textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;

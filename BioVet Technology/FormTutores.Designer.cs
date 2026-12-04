@@ -54,7 +54,7 @@
             checkBox_TutorActivo = new CheckBox();
             label_IdTutor = new Label();
             textBox_NombreTutor = new TextBox();
-            printDocument1 = new System.Drawing.Printing.PrintDocument();
+            printDocument_Tutor = new System.Drawing.Printing.PrintDocument();
             panelDeco.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
             groupBoxAcepCan.SuspendLayout();
@@ -270,7 +270,7 @@
             textBox_TelefonoTutor.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_TelefonoTutor.ForeColor = Color.Black;
             textBox_TelefonoTutor.Location = new Point(505, 443);
-            textBox_TelefonoTutor.Margin = new Padding(2, 2, 2, 2);
+            textBox_TelefonoTutor.Margin = new Padding(2);
             textBox_TelefonoTutor.MaxLength = 10;
             textBox_TelefonoTutor.Multiline = true;
             textBox_TelefonoTutor.Name = "textBox_TelefonoTutor";
@@ -298,7 +298,7 @@
             textBox_MailTutor.Font = new Font("Arial Black", 11F, FontStyle.Bold);
             textBox_MailTutor.ForeColor = Color.Black;
             textBox_MailTutor.Location = new Point(505, 387);
-            textBox_MailTutor.Margin = new Padding(2, 2, 2, 2);
+            textBox_MailTutor.Margin = new Padding(2);
             textBox_MailTutor.Multiline = true;
             textBox_MailTutor.Name = "textBox_MailTutor";
             textBox_MailTutor.Size = new Size(390, 50);
@@ -378,10 +378,6 @@
             textBox_NombreTutor.TabIndex = 81;
             textBox_NombreTutor.KeyDown += textBox_NombreTutor_KeyDown;
             // 
-            // printDocument1
-            // 
-            printDocument1.PrintPage += printDocument1_PrintPage_1;
-            // 
             // FormTutores
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -444,6 +440,6 @@
         private Label label_IdTutor;
         private TextBox textBox_NombreTutor;
         private Button buttonImprimir;
-        private System.Drawing.Printing.PrintDocument printDocument1;
+        private System.Drawing.Printing.PrintDocument printDocument_Tutor;
     }
 }

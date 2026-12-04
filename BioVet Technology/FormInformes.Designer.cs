@@ -368,6 +368,7 @@
             // 
             // textBox_IdInforme
             // 
+            textBox_IdInforme.BackColor = Color.White;
             textBox_IdInforme.BorderStyle = BorderStyle.FixedSingle;
             textBox_IdInforme.Enabled = false;
             textBox_IdInforme.Location = new Point(317, 278);
