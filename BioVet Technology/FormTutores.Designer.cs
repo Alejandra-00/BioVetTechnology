@@ -378,6 +378,10 @@
             textBox_NombreTutor.TabIndex = 81;
             textBox_NombreTutor.KeyDown += textBox_NombreTutor_KeyDown;
             // 
+            // printDocument_Tutor
+            // 
+            printDocument_Tutor.PrintPage += printDocument_Tutor_PrintPage;
+            // 
             // FormTutores
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);

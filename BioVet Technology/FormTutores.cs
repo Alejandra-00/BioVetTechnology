@@ -192,7 +192,7 @@ namespace BioVet_Technology
             // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
             if (e.KeyCode == Keys.Enter && listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
             {
-                e.SuppressKeyPress = true; 
+                e.SuppressKeyPress = true;
 
                 // Completa el correo en la barra de búsqueda
                 textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;
@@ -418,12 +418,12 @@ namespace BioVet_Technology
 
             if (printDialog.ShowDialog() == DialogResult.OK)  // Muestra el cuadro de diálogo y verifica si el usuario hizo clic en "Aceptar"
             {
-                printDocument1.PrinterSettings = printDialog.PrinterSettings; // Asigna la configuración de la impresora seleccionada al objeto PrintDocument
-                printDocument1.Print(); // Inicia el proceso de impresión, lo que desencadena el evento PrintPage
+                printDocument_Tutor.PrinterSettings = printDialog.PrinterSettings; // Asigna la configuración de la impresora seleccionada al objeto PrintDocument
+                printDocument_Tutor.Print(); // Inicia el proceso de impresión, lo que desencadena el evento PrintPage
             }
         }
 
-        private void printDocument1_PrintPage_1(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        private void printDocument_Tutor_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
             Font fuenteCabecera = new Font("Arial", 9, FontStyle.Bold); // instancia de la fuente para el encabezado
             Font fuenteNegrita = new Font("Arial", 9, FontStyle.Bold); // instancia de la fuente para texto en negrita
@@ -433,9 +433,8 @@ namespace BioVet_Technology
             int v_fila = 35;  // Coordenada Y inicial para la fila de texto
             int interlineado = 18; // Espacio entre líneas de texto
 
-            e.Graphics.FillRectangle(Brushes.MidnightBlue, 25, 25, 340, 28); 
+            e.Graphics.FillRectangle(Brushes.MidnightBlue, 25, 25, 340, 28);
 
-           
             e.Graphics.DrawRectangle(Pens.MidnightBlue, 25, 25, 340, 145);
 
             e.Graphics.DrawString("LABORATORIO VETERINARIO SUDESTE", fuenteCabecera, Brushes.White, v_columna, v_fila);
@@ -454,7 +453,7 @@ namespace BioVet_Technology
             e.Graphics.DrawString("Mail: " + textBox_MailTutor.Text, fuenteNormal, Brushes.Black, v_columna, v_fila);
 
             v_fila += interlineado;
-           e.Graphics.DrawString(DateTime.Now.ToString("dd/MM/yyyy"), fuenteNormal, Brushes.DimGray, v_columna, v_fila);
+            e.Graphics.DrawString(DateTime.Now.ToString("dd/MM/yyyy"), fuenteNormal, Brushes.DimGray, v_columna, v_fila);
 
             e.HasMorePages = false; // hasmorepages = false indica que no hay más páginas para imprimir, por lo que la impresión se detendrá después de esta página
         }
