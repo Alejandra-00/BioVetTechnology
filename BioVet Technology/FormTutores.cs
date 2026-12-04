@@ -29,7 +29,7 @@ namespace BioVet_Technology
 
         private void cargarDatosTutor(Tutores tutor)
         {
-            textBox_IdTutor.Text = tutor.Id.ToString();
+            textBox_IdTutor.Text = tutor.Id.ToString(); 
             textBox_NombreTutor.Text = tutor.Nombre;
             textBox_TelefonoTutor.Text = tutor.Telefono;
             textBox_MailTutor.Text = tutor.Mail;
@@ -142,8 +142,8 @@ namespace BioVet_Technology
 
             if (tutor != null)
             {
-                mostrarCampos();
-                desactivarCampos();
+                mostrarCampos(); 
+                desactivarCampos(); 
                 cargarDatosTutor(tutor);
             }
         }
@@ -152,9 +152,9 @@ namespace BioVet_Technology
         {
             listBox_SelectTutores.Items.Clear();
 
-            foreach (Tutores tutor in Tutores.Diccionario.Values)
+            foreach (Tutores tutor in Tutores.Diccionario.Values) 
             {
-                listBox_SelectTutores.Items.Add(tutor);
+                listBox_SelectTutores.Items.Add(tutor); 
             }
 
             textBox_BuscarTutor.Focus();
@@ -163,14 +163,14 @@ namespace BioVet_Technology
         //Buscar Tutores
         private void textBox_BuscarTutor_TextChanged(object sender, EventArgs e)
         {
-            string texto = textBox_BuscarTutor.Text.Trim();
+            string texto = textBox_BuscarTutor.Text.Trim(); 
 
             if (string.IsNullOrWhiteSpace(texto))
             {
                 listBox_SelectTutores.Visible = false;
-                listBox_SelectTutores.ClearSelected();
+                listBox_SelectTutores.ClearSelected(); 
 
-                if (!string.IsNullOrWhiteSpace(textBox_IdTutor.Text))
+                if (!string.IsNullOrWhiteSpace(textBox_IdTutor.Text))  
                 {
                     mostrarCampos(); // Vuelve a traer los campos adelante del panel
                     groupBoxAcciones.Visible = true;
@@ -179,7 +179,7 @@ namespace BioVet_Technology
             }
             else
             {
-                panelBuscar.BringToFront();
+                panelBuscar.BringToFront(); 
                 listBox_SelectTutores.Visible = true;
 
                 listBox_SelectTutores.BringToFront();
@@ -190,13 +190,13 @@ namespace BioVet_Technology
         private void textBox_BuscarTutor_KeyDown(object sender, KeyEventArgs e)
         {
             // Si la tecla presionada es Enter y el elemento seleccionado es un Tutor se crea la variable.
-            if (e.KeyCode == Keys.Enter && listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
+            if (e.KeyCode == Keys.Enter && listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado) 
             {
                 e.SuppressKeyPress = true;
 
                 // Completa el correo en la barra de búsqueda
-                textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;
-                textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0);
+                textBox_BuscarTutor.Text = tutorSeleccionado.Nombre; 
+                textBox_BuscarTutor.Select(textBox_BuscarTutor.Text.Length, 0); 
 
                 // Oculta la lista y muestra los datos del tutor directamente
                 listBox_SelectTutores.Visible = false;
@@ -225,7 +225,7 @@ namespace BioVet_Technology
 
         private void listBox_SelectTutores_Click(object sender, EventArgs e)
         {
-            if (listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado)
+            if (listBox_SelectTutores.SelectedItem is Tutores tutorSeleccionado) 
             {
                 // Completa el correo en la barra de búsqueda
                 textBox_BuscarTutor.Text = tutorSeleccionado.Nombre;
