@@ -50,7 +50,7 @@ namespace BioVet_Technology
                     return indice; // Devuelve la posición exacta apenas encuentra uno que empiece igual
                 }
 
-                if (coincidencia == 0 && tutor.Nombre.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)
+                if (coincidencia == 0 && tutor.Nombre.IndexOf(texto, StringComparison.OrdinalIgnoreCase) > 0)
                 {
                     coincidencia = indice; // Guarda el primero que lo contenga por si ninguno empieza igual
                 }
