@@ -29,7 +29,7 @@ namespace BioVet_Technology
                 tutor.Nombre = Convert.ToString(fila["nombre"]);
                 tutor.Telefono = Convert.ToString(fila["telefono"]);
                 tutor.Mail = Convert.ToString(fila["mail"]);
-                tutor.Activo = Convert.ToString(fila["activo"]);
+                tutor.Activo = Convert.ToBoolean(fila["activo"]);
 
                 diccionario.Add(tutor.id, tutor);
             }
@@ -62,7 +62,7 @@ namespace BioVet_Technology
                 ultimo.Nombre = Convert.ToString(fila["nombre"]);
                 ultimo.Telefono = Convert.ToString(fila["telefono"]);
                 ultimo.Mail = Convert.ToString(fila["mail"]);
-                ultimo.Activo = Convert.ToString(fila["activo"]);
+                ultimo.Activo = Convert.ToBoolean(fila["activo"]);
 
                 return ultimo;
             }

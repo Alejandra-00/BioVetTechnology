@@ -33,7 +33,7 @@ namespace BioVet_Technology
             textBox_NombreTutor.Text = tutor.Nombre;
             textBox_TelefonoTutor.Text = tutor.Telefono;
             textBox_MailTutor.Text = tutor.Mail;
-            checkBox_TutorActivo.Checked = tutor.Activo == "1";
+            checkBox_TutorActivo.Checked = tutor.Activo;
         }
 
         private void mostrarCampos()
@@ -315,7 +315,7 @@ namespace BioVet_Technology
                     objeto.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
                     objeto.Telefono = textBox_TelefonoTutor.Text;
                     objeto.Mail = textBox_MailTutor.Text;
-                    objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0"; // Adaptado al formato "1" / "0"
+                    objeto.Activo = checkBox_TutorActivo.Checked; // Adaptado al formato "1" / "0"
 
                     Tutores.Guardar(objeto); // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
                     EstadoInicial();
@@ -331,7 +331,7 @@ namespace BioVet_Technology
                     objeto.Nombre = textBox_NombreTutor.Text;
                     objeto.Telefono = textBox_TelefonoTutor.Text;
                     objeto.Mail = textBox_MailTutor.Text;
-                    objeto.Activo = checkBox_TutorActivo.Checked ? "1" : "0";
+                    objeto.Activo = checkBox_TutorActivo.Checked;
 
                     Tutores.Modificar(objeto);
                     EstadoInicial();

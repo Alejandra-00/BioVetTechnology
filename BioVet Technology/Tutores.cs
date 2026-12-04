@@ -8,11 +8,11 @@ namespace BioVet_Technology
     public partial class Tutores
     {
         private int id;
-        public int Id { get{ return id; } } //Impedimos que cambien el valor del id desde afuera, solo leemos el valor de la base de datos
+        public int Id { get { return id; } } //Impedimos que cambien el valor del id desde afuera, solo leemos el valor de la base de datos
         public string Nombre { get; set; }
         public string Telefono { get; set; }
         public string Mail { get; set; }
-        public string Activo { get; set; }
+        public bool Activo { get; set; }
 
         public override string ToString()
         {
