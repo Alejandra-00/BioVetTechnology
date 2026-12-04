@@ -93,8 +93,8 @@ namespace BioVet_Technology
             string consulta = @"UPDATE Tutor SET nombre = @nombre, telefono = @telefono, mail = @mail, activo = @activo
             WHERE id_tutor = @id_tutor";
 
-                    // Crea una lista de parámetros utilizando las propiedades del objeto Tutores
-                    List<SqliteParameter> parametros = new List<SqliteParameter>
+            // Crea una lista de parámetros utilizando las propiedades del objeto Tutores
+            List<SqliteParameter> parametros = new List<SqliteParameter>
             {
                 new SqliteParameter("@id_tutor", tutor.Id),
                 new SqliteParameter("@nombre", tutor.Nombre.Trim().ToUpper()),
