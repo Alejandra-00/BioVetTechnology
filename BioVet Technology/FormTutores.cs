@@ -311,13 +311,13 @@ namespace BioVet_Technology
             {
                 if (camposVacios())
                 {
-                    Tutores objeto = new Tutores(); // Crea una nueva instancia de la clase Tutores para almacenar los datos ingresados por el usuario
-                    objeto.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
-                    objeto.Telefono = textBox_TelefonoTutor.Text;
-                    objeto.Mail = textBox_MailTutor.Text;
-                    objeto.Activo = checkBox_TutorActivo.Checked; // Adaptado al formato "1" / "0"
+                    Tutores tutor = new Tutores(); // Crea una nueva instancia de la clase Tutores para almacenar los datos ingresados por el usuario
+                    tutor.Nombre = textBox_NombreTutor.Text;  // Asigna el valor del campo de texto al objeto
+                    tutor.Telefono = textBox_TelefonoTutor.Text;
+                    tutor.Mail = textBox_MailTutor.Text;
+                    tutor.Activo = checkBox_TutorActivo.Checked; // Adaptado al formato "1" / "0"
 
-                    Tutores.Guardar(objeto); // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
+                    Tutores.Guardar(tutor); // Llama al método Guardar de la clase Tutores para intentar guardar el objeto
                     EstadoInicial();
                 }
             }
@@ -425,7 +425,7 @@ namespace BioVet_Technology
 
         private void printDocument_Tutor_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
-            Font fuenteCabecera = new Font("Arial", 9, FontStyle.Bold); // instancia de la fuente para el encabezado
+            Font fuenteCabecera = new Font("Arial", 11, FontStyle.Bold); // instancia de la fuente para el encabezado
             Font fuenteNegrita = new Font("Arial", 9, FontStyle.Bold); // instancia de la fuente para texto en negrita
             Font fuenteNormal = new Font("Arial", 8.5f, FontStyle.Regular); // instancia de la fuente para texto normal
 

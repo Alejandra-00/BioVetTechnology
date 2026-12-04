@@ -70,16 +70,16 @@ namespace BioVet_Technology
             return null;
         }
 
-        public static void Guardar(Tutores obj)
+        public static void Guardar(Tutores tutor)
         {
             string consulta = "INSERT INTO Tutor (nombre, telefono, mail, activo) VALUES (@nombre, @telefono, @mail, @activo)";
 
             List<SqliteParameter> parametros = new List<SqliteParameter> // creamos una lista de parametros
            {
-                new SqliteParameter("@nombre", obj.Nombre.ToUpper().Trim()), // Convierte el nombre a mayúsculas y elimina espacios al inicio y al final
-                new SqliteParameter("@telefono", obj.Telefono.Trim()),
-                new SqliteParameter("@mail", obj.Mail.Trim()),
-                new SqliteParameter("@activo", obj.Activo)
+                new SqliteParameter("@nombre", tutor.Nombre.ToUpper().Trim()), // Convierte el nombre a mayúsculas y elimina espacios al inicio y al final
+                new SqliteParameter("@telefono", tutor.Telefono.Trim()),
+                new SqliteParameter("@mail", tutor.Mail.Trim()),
+                new SqliteParameter("@activo", tutor.Activo)
            };
 
             GestorConexion.AlterarBD(consulta, parametros);
