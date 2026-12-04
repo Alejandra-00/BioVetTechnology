@@ -452,7 +452,7 @@ namespace BioVet_Technology
             e.Graphics.DrawString("Mail: " + textBox_MailTutor.Text, fuenteNormal, Brushes.Black, v_columna, v_fila);
 
             v_fila += interlineado;
-            e.Graphics.DrawString(DateTime.Now.ToString("dd/MM/yyyy"), fuenteNormal, Brushes.DimGray, v_columna, v_fila);
+            e.Graphics.DrawString(DateTime.Now.ToString("dd/MM/yyyy"), fuenteNormal, Brushes.DimGray, v_columna, v_fila); // Dibuja la fecha actual en formato "dd/MM/yyyy"
 
             e.HasMorePages = false; // hasmorepages = false indica que no hay más páginas para imprimir, por lo que la impresión se detendrá después de esta página
         }
