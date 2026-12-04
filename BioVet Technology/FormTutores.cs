@@ -426,7 +426,6 @@ namespace BioVet_Technology
         private void printDocument_Tutor_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
             Font fuenteCabecera = new Font("Arial", 11, FontStyle.Bold); // instancia de la fuente para el encabezado
-            Font fuenteNegrita = new Font("Arial", 9, FontStyle.Bold); // instancia de la fuente para texto en negrita
             Font fuenteNormal = new Font("Arial", 8.5f, FontStyle.Regular); // instancia de la fuente para texto normal
 
             int v_columna = 35; // Coordenada X inicial para la columna de texto
@@ -437,10 +436,10 @@ namespace BioVet_Technology
 
             e.Graphics.DrawRectangle(Pens.MidnightBlue, 25, 25, 340, 145);
 
-            e.Graphics.DrawString("LABORATORIO VETERINARIO SUDESTE", fuenteCabecera, Brushes.White, v_columna, v_fila);
+            e.Graphics.DrawString("LABORATORIO VETERINARIO SUDESTE", fuenteCabecera, Brushes.White, v_columna, v_fila-=3);
 
             // Línea divisoria
-            v_fila += 18;
+            v_fila += interlineado;
             e.Graphics.DrawLine(Pens.MidnightBlue, 25, v_fila, 365, v_fila); // Dibuja una línea horizontal desde el borde izquierdo (25) hasta el borde derecho (365) a la altura de v_fila
 
             v_fila += 8;
